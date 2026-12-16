@@ -139,6 +139,7 @@ Misalignment 只有 −14.1 dB，是因為語音的能量集中在低頻，濾�
 
 - 狀態轉移 A 與輸出功率的平滑係數（Ψ<sub>S</sub> 由平滑後的輸出功率算出），是在情境 A 上比較 A = 0.9995、0.9997、0.9998、0.9999 與平滑係數 0.5、0.7、0.8、0.85、0.9 共 20 組後選的（`python -m experiments.tune_kalman`）。規則是：近端 PESQ 不低於 4.0、單邊講話回音抑制量不低於 35 dB 的組合中，取雙方講話時回音抑制量最大的一組，結果是 A = 0.9998、平滑 0.8。A = 0.9999 雙方講話時更好（29.5 dB），但單邊講話只有 29.2 dB，收斂太慢。
 - 調整的經過：先前用的 A = 0.9995、平滑 0.5，雙方講話時回音抑制量只有 23.8 dB，而且講完話後的最後 2 秒只有 20.0 dB，和 NLMS + Geigel 差不多。換成現在的設定後分別是 28.7 dB 與 34.2 dB。
+- 再調也不會明顯更好：把 Kalman 的兩個參數和殘餘回音抑制器的 γ、g<sub>min</sub> 一起掃了 180 組（`python -m experiments.tune_joint`）。照同一條規則選出的組合，雙方講話時只多 0.5 dB（29.2 dB），PESQ 從 4.07 降到 4.02，講完話後的最後 2 秒也從 34.2 dB 掉到 29.4 dB；不管 PESQ 與單邊講話的條件，最多也只到 30.8 dB，但 PESQ 只剩 3.88、單邊講話只剩 32.0 dB。所以維持現在的設定。
 - 初始不確定度設為 0.1，和回音路徑能量（−10 dB）同一量級。設成 1 時，開頭 0.3 秒的 misalignment 會先升到約 +7 dB。
 
 **殘餘回音抑制**（`aec/res.py`）。線性濾波器消不乾淨的回音，用每個頻率的增益再壓下去：增益 = max(0.1, 1 − 殘餘回音功率 ÷ 輸出功率)。殘餘回音功率直接用 Kalman 的不確定度乘以遠端功率，所以濾波器越不確定的頻率壓得越多。近端講話的頻率輸出功率大，增益接近 1，近端語音幾乎不受影響。增益下限 −20 dB 與係數 1，是在情境 A 上比較 1、2、4 倍與 −20、−30 dB 後，依近端 PESQ 選的。
@@ -240,6 +241,7 @@ python -m experiments.run_all --out my_run   # 輸出到 my_run/，不覆蓋 res
 python -m experiments.after_double_talk      # 第 5 節重新收斂的細節，幾秒鐘
 python -m experiments.geigel_threshold       # 第 3 節 Geigel 門檻的比較，約 15 秒
 python -m experiments.tune_kalman            # 第 5 節 Kalman 參數的選擇，約 10 秒
+python -m experiments.tune_joint             # 第 5 節 再調是否更好（180 組），約 35 秒
 ```
 
 PESQ 與 STOI 需要另外安裝選用套件 `pip install pesq pystoi`（`pesq` 在 Windows 上需要 C 編譯器）；沒有安裝時會略過這兩項，其餘數字不受影響。
@@ -261,6 +263,7 @@ experiments/run_all.py   產生所有數字、圖表與音檔
 experiments/after_double_talk.py  逐 250 ms 的回音抑制量與 Kalman 分頻誤差（第 5 節）
 experiments/geigel_threshold.py   不同 Geigel 門檻的比較（第 3 節）
 experiments/tune_kalman.py        Kalman 參數的選擇（第 5 節）
+experiments/tune_joint.py         Kalman 與殘餘回音抑制器一起調的比較（第 5 節）
 experiments/real_recording.py  分析實機錄音（需要先用 tools/record_echo.py 錄音）
 tools/record_echo.py     用電腦喇叭與麥克風同步播放並錄下真實回音
 results/                 results.json、summary.md、圖表、處理前後的音檔
