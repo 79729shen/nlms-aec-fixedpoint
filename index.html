@@ -90,17 +90,17 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   </div>
   <div class="track">
     <div class="name">③ 改善：頻域 Kalman 濾波器 + 殘餘回音抑制</div>
-    <div class="what">每個頻率各自決定學多快，近端講話的頻率自動放慢，不需要偵測器；剩下的回音再用逐頻率增益壓掉。開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後男聲幾乎聽不到；6 到 14 秒的女聲是我方講的話，完整留下。</div>
+    <div class="what">每個頻率各自決定學多快，近端講話的頻率自動放慢，不需要偵測器；剩下的回音再用逐頻率增益壓掉。開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後男聲很小聲。6 到 14 秒以女聲（我方講的話）為主；剩下的男聲平均比女聲小約 37 dB，音量開大、仔細聽仍可能聽到一點。</div>
     <audio controls preload="none" src="results/audio/11_out_kalman_res.wav"></audio>
   </div>
   <div class="track">
     <div class="name">④ 對照：NLMS 加上「完全知道誰在講話」的偵測器</div>
-    <div class="what">現實中做不到，是 NLMS 能達到的上限。開頭 1 到 2 秒同樣聽得到較小聲的男聲，之後男聲幾乎聽不到；6 到 14 秒的女聲是我方講的話，本來就要留下。</div>
+    <div class="what">現實中做不到，是 NLMS 能達到的上限。開頭 1 到 2 秒同樣聽得到較小聲的男聲，之後男聲很小聲；6 到 14 秒的女聲是我方講的話，本來就要留下。</div>
     <audio controls preload="none" src="results/audio/06_out_float_ideal_detector.wav"></audio>
   </div>
   <div class="track">
     <div class="name">⑤ 參考答案：女聲原音</div>
-    <div class="what">沒有回音、也沒有經過處理的女聲（我方講的話）。②③④ 的 6 到 14 秒都應該要接近這一軌。</div>
+    <div class="what">沒有回音、也沒有經過處理的女聲（我方講的話）。我方只在 6 到 14 秒講話，所以其他時間沒有聲音，這是正常的。②③④ 的 6 到 14 秒都應該要接近這一軌。</div>
     <audio controls preload="none" src="results/audio/03_near_end_reference.wav"></audio>
   </div>
 </div>
@@ -120,7 +120,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   </div>
   <div class="track">
     <div class="name">⑧ 頻域 Kalman + 殘餘回音抑制之後剩下的回音</div>
-    <div class="what">除了開頭 1 到 2 秒，幾乎聽不到；6 到 14 秒比 ⑥ 小約 18 dB 以上。</div>
+    <div class="what">回音小很多，但不是完全消失：6 到 14 秒平均比 ⑥ 小約 24 dB（每 0.25 秒量一次，介於 18 到 39 dB）。響度大約每少 10 dB 減半，所以 24 dB 聽起來約剩 ⑥ 的五分之一，仍聽得到。</div>
     <audio controls preload="none" src="results/audio/14_echo_left_kalman_res.wav"></audio>
   </div>
 </div>
