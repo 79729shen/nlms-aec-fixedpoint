@@ -138,6 +138,30 @@
         "misalignment_db_final": -16.8537
       }
     },
+    "kalman_full": {
+      "single_talk": {
+        "erle_db": 37.374,
+        "echo_reduction_db": 56.884,
+        "misalignment_db_before_dt": -19.7612,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": -19.7611,
+        "echo_reduction_db": 55.976,
+        "near_end_sdr_db": 47.9877,
+        "frozen_pct": 0.0,
+        "pesq_wb": 4.3249,
+        "stoi": 1.0
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 43.2823,
+        "misalignment_db_final": -21.9849
+      },
+      "shadow_filter": {
+        "restarts": 0,
+        "longest_run_samples": 376
+      }
+    },
     "ideal_detector": {
       "single_talk": {
         "erle_db": 34.7682,
@@ -275,6 +299,30 @@
         "after_double_talk": {
           "echo_reduction_db_last_2s": 45.7675,
           "misalignment_db_final": -13.4397
+        }
+      },
+      "kalman_full": {
+        "single_talk": {
+          "erle_db": 35.1084,
+          "echo_reduction_db": 52.0578,
+          "misalignment_db_before_dt": -17.5414,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": -17.5188,
+          "echo_reduction_db": 52.5177,
+          "near_end_sdr_db": 48.5347,
+          "frozen_pct": 0.0,
+          "pesq_wb": 3.9844,
+          "stoi": 1.0
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 52.1755,
+          "misalignment_db_final": -19.4501
+        },
+        "shadow_filter": {
+          "restarts": 0,
+          "longest_run_samples": 0
         }
       },
       "ideal_detector": {
