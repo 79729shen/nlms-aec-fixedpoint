@@ -19,7 +19,7 @@ from aec import nlms_float, to_q15
 from aec import signals as S
 from aec.fdkf import fdkf
 from aec.res import apply_gains, res_gains
-from experiments.run_all import FDKF_A, FS, HANGOVER, L, MU, RES_GAMMA, RES_GMIN, T_GEIGEL
+from experiments.run_all import FDKF_A, FDKF_SMOOTH, FS, HANGOVER, L, MU, RES_GAMMA, RES_GMIN, T_GEIGEL
 
 BANDS = [(0, 250), (250, 500), (500, 1000), (1000, 2000), (2000, 4000), (4000, 8000)]
 WIN = FS // 4                     # 250 ms
@@ -59,7 +59,7 @@ def main():
 
     geigel = nlms_float(xf, df, L, mu=MU, dtd_threshold=T_GEIGEL, hangover=HANGOVER)
     ideal = nlms_float(xf, df, L, mu=MU, freeze_mask=oracle)
-    k = fdkf(xf, df, L=L, A=FDKF_A)
+    k = fdkf(xf, df, L=L, A=FDKF_A, smooth=FDKF_SMOOTH)
     G = res_gains(k["e"], xf, k["P"], k["block"], gamma=RES_GAMMA, g_min=RES_GMIN)
     left = {
         "NLMS + Geigel": echo - geigel["y"],
@@ -82,7 +82,7 @@ def main():
     print("   " + " " * 22 + "  ".join(f"{lo}-{hi} Hz".rjust(12) for lo, hi in BANDS))
     t155 = int(15.5 * FS)
     for name, n in (("before double-talk", a), ("end of double-talk", b), ("at 15.5 s", t155)):
-        w = fdkf(xf[:n], df[:n], L=L, A=FDKF_A)["w"]
+        w = fdkf(xf[:n], df[:n], L=L, A=FDKF_A, smooth=FDKF_SMOOTH)["w"]
         print(f"   {name:<22s}" + "  ".join(f"{v:12.1f}" for v in band_error_db(h, w)))
 
     seg = slice(t155, t155 + WIN)

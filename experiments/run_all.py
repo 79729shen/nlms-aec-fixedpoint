@@ -61,7 +61,8 @@ MU_SWEEP = [0.05, 0.1, 0.25, 0.5, 1.0]
 
 # colours: fixed order, one per entity (validated categorical slots)
 C_BLUE, C_ORANGE, C_AQUA, C_YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
-FDKF_A = 0.9995           # Kalman state transition; chosen on scenario A
+FDKF_A = 0.9998           # Kalman state transition; chosen on scenario A (experiments/tune_kalman.py)
+FDKF_SMOOTH = 0.8         # smoothing of the output power in the Kalman filter; chosen with FDKF_A
 RES_GAMMA, RES_GMIN = 1.0, 0.1   # suppressor settings; chosen on scenario A
 F_DIVIDER = 18            # 19-bit coefficients, the shortest with < 0.5 dB loss
 INK, INK2, GRID = "#191919", "#666666", "#e7e7e7"
@@ -203,7 +204,7 @@ def measure(sc, df, run):
 
 def kalman_runs(xf, df, h, echo):
     """Frequency-domain Kalman filter, alone and followed by the suppressor."""
-    k = fdkf(xf, df, L=L, A=FDKF_A, h_true=h)
+    k = fdkf(xf, df, L=L, A=FDKF_A, smooth=FDKF_SMOOTH, h_true=h)
     G = res_gains(k["e"], xf, k["P"], k["block"], gamma=RES_GAMMA, g_min=RES_GMIN)
     with_res = {
         "e": apply_gains(k["e"], G, k["block"]),
