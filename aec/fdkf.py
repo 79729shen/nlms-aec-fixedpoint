@@ -34,9 +34,9 @@ def fdkf(
     d,
     L: int = 512,
     block: int = 128,
-    A: float = 0.9995,
+    A: float = 0.9998,
     p0: float = 0.1,
-    smooth: float = 0.5,
+    smooth: float = 0.8,
     floor: float = 0.01,
     w_init=None,
     adapt: bool = True,
@@ -53,6 +53,8 @@ def fdkf(
     A : state transition factor (how fast the echo path may change).
     p0 : initial uncertainty of every coefficient spectrum.
     smooth : recursive smoothing factor of |E|^2 (per block).
+    (The defaults A = 0.9998 and smooth = 0.8 were chosen on scenario A;
+    see experiments/tune_kalman.py.)
     floor : lower limit of Psi_S as a fraction of Psi_E.
     w_init : optional initial filter (time domain, up to L taps).
     adapt : False keeps the filter fixed (used to test the filtering path).
