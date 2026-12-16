@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回音消除驗證</title>
+<meta name="description" content="回音消除的浮點參考模型、位元精確定點模型、頻域 Kalman 濾波器與殘餘回音抑制，附處理前後的音檔。">
+<style>
+:root{
+  --bg:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5c5c5c; --line:#e4e4e4;
+  --accent:#1b64be; --accent-soft:#eaf2fd; --warn:#8a5a00; --warn-soft:#fff6e0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a8a8a8; --line:#303030;
+         --accent:#6aabf1; --accent-soft:#16263a; --warn:#f2c15c; --warn-soft:#2b2412; }
+  img.fig{ background:#ffffff; }
+}
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.7; }
+main{ max-width:780px; margin:0 auto; padding:32px 16px 56px; }
+h1{ font-size:1.6rem; line-height:1.35; margin:0 0 6px; }
+.by{ color:var(--ink2); font-size:.92rem; margin:0 0 22px; }
+h2{ font-size:1.18rem; margin:36px 0 10px; padding-left:10px; border-left:4px solid var(--accent); }
+h3{ font-size:1rem; margin:22px 0 8px; }
+p{ margin:0 0 12px; }
+.lead{ font-size:1.02rem; }
+.tiles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 6px; }
+.tile{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.tile .n{ font-size:1.35rem; font-weight:700; color:var(--accent); line-height:1.3; }
+.tile .t{ font-size:.88rem; color:var(--ink2); line-height:1.5; margin-top:2px; }
+@media (min-width:640px){ .tiles{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.audio{ display:grid; gap:10px; }
+.track{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.track .name{ font-weight:600; }
+.track .what{ color:var(--ink2); font-size:.9rem; margin:2px 0 8px; }
+audio{ width:100%; height:40px; }
+.hint{ background:var(--accent-soft); border-radius:8px; padding:10px 12px; font-size:.93rem; margin:0 0 12px; }
+.hint p{ margin:0 0 6px; } .hint p:last-child{ margin:0; }
+.sub{ color:var(--ink2); font-size:.9rem; }
+ol,ul{ margin:0 0 12px; padding-left:1.3em; } li{ margin-bottom:6px; }
+table{ border-collapse:collapse; width:100%; font-size:.9rem; }
+th,td{ border-bottom:1px solid var(--line); padding:7px 6px; text-align:right; white-space:nowrap; }
+th:first-child,td:first-child{ text-align:left; white-space:normal; }
+th{ color:var(--ink2); font-weight:500; }
+.scroll{ overflow-x:auto; }
+img.fig{ width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); }
+.cap{ color:var(--ink2); font-size:.88rem; margin:6px 0 0; }
+.limits{ background:var(--warn-soft); border-radius:10px; padding:14px 16px; }
+.limits h2{ margin-top:0; border-left-color:var(--warn); }
+a{ color:var(--accent); }
+footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>回音消除：從演算法到定點驗證</h1>
+<p class="by">沈龍翔｜小型驗證專案｜2026 年 12 月｜以 AI 程式助理（Claude）協作開發</p>
+
+<p class="lead">通話時，耳機或喇叭播出的對方聲音會被自己的麥克風收進去，再傳回對方，對方就會聽到自己的回音。回音消除用一個會自動學習的濾波器估計這段回音，從麥克風訊號中扣掉。</p>
+<p>這個專案把常見的回音消除演算法（NLMS）從浮點模型做到位元精確的定點模型，用自動化測試確認兩者一致，量出晶片需要的位元數；再找出它在「雙方同時講話」時的弱點，改用頻域架構（頻域 Kalman 濾波器加殘餘回音抑制）來改善。</p>
+
+<div class="tiles">
+  <div class="tile"><div class="n">34.2 dB</div><div class="t">只有對方講話時的回音消除量</div></div>
+  <div class="tile"><div class="n">19 位元</div><div class="t">係數至少要這麼長，效果才和浮點幾乎相同</div></div>
+  <div class="tile"><div class="n">77 項</div><div class="t">自動化測試，定點結果逐位元一致</div></div>
+  <div class="tile"><div class="n">1.23 → 4.09</div><div class="t">雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）</div></div>
+</div>
+
+<h2>先聽聽看</h2>
+<div class="hint">
+  <p><b>情境：</b>我方（女聲）正在和對方（男聲）通話。對方的聲音從我方喇叭播出，又被我方麥克風收進去，這就是要消掉的「回音」。在我方這一端，它聽起來就只是男聲，不像山谷回音；但如果不消掉，它會傳回對方，對方就會聽到自己慢半拍的聲音。</p>
+  <p><b>理想的結果：</b>男聲（回音）全部消失；第 6 到 14 秒的女聲是我方在講話，要完整留下來傳給對方。</p>
+  <p><b>建議：</b>戴耳機聽。女聲直接對著麥克風講，比回音大聲約 13 dB，第 6 秒會突然變大聲，可以先用女聲把音量調到舒服。</p>
+</div>
+
+<h3>對方會聽到的聲音（男聲要消掉，女聲要留下）</h3>
+<div class="audio">
+  <div class="track">
+    <div class="name">① 麥克風收到的聲音（未處理）</div>
+    <div class="what">0 到 6 秒只有男聲，這就是回音。6 到 14 秒女聲講一整句話，男聲同時在背景。14 秒之後又只剩回音。</div>
+    <audio controls preload="none" src="results/audio/02_microphone.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">② 常見作法：NLMS + Geigel 偵測器</div>
+    <div class="what">開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後大致消失。6 秒女聲（我方講話）一出現，濾波器就被帶偏：女聲底下一直聽得到男聲，而且多半比 ① 的回音還大聲；女聲講完後，男聲還要再約 1 秒才明顯變小。</div>
+    <audio controls preload="none" src="results/audio/05_out_float_geigel.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">③ 改善：頻域 Kalman 濾波器 + 殘餘回音抑制</div>
+    <div class="what">每個頻率各自決定學多快，近端講話的頻率自動放慢，不需要偵測器；剩下的回音再用逐頻率增益壓掉。開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後男聲幾乎聽不到；6 到 14 秒的女聲是我方講的話，完整留下。</div>
+    <audio controls preload="none" src="results/audio/11_out_kalman_res.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">④ 對照：NLMS 加上「完全知道誰在講話」的偵測器</div>
+    <div class="what">現實中做不到，是 NLMS 能達到的上限。開頭 1 到 2 秒同樣聽得到較小聲的男聲，之後男聲幾乎聽不到；6 到 14 秒的女聲是我方講的話，本來就要留下。</div>
+    <audio controls preload="none" src="results/audio/06_out_float_ideal_detector.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">⑤ 參考答案：女聲原音</div>
+    <div class="what">沒有回音、也沒有經過處理的女聲（我方講的話）。②③④ 的 6 到 14 秒都應該要接近這一軌。</div>
+    <audio controls preload="none" src="results/audio/03_near_end_reference.wav"></audio>
+  </div>
+</div>
+
+<h3>只聽剩下的回音</h3>
+<p class="sub">下面三軌把女聲拿掉，只留下回音，音量比例和上面相同。回音本來就比女聲小，可以把音量調大一點，但三軌請用同一個音量比較。</p>
+<div class="audio">
+  <div class="track">
+    <div class="name">⑥ 原本的回音</div>
+    <div class="what">① 裡面的男聲部分，也就是麥克風收到的回音。</div>
+    <audio controls preload="none" src="results/audio/12_echo_at_microphone.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">⑦ Geigel 之後剩下的回音</div>
+    <div class="what">6 到 14 秒多半比 ⑥ 還大聲：濾波器被女聲帶偏後，扣掉的是錯誤的估計，回音反而變大。</div>
+    <audio controls preload="none" src="results/audio/13_echo_left_geigel.wav"></audio>
+  </div>
+  <div class="track">
+    <div class="name">⑧ 頻域 Kalman + 殘餘回音抑制之後剩下的回音</div>
+    <div class="what">除了開頭 1 到 2 秒，幾乎聽不到；6 到 14 秒比 ⑥ 小約 18 dB 以上。</div>
+    <audio controls preload="none" src="results/audio/14_echo_left_kalman_res.wav"></audio>
+  </div>
+</div>
+
+<h2>雙方同時講話時的結果</h2>
+<p>以下是第 6 到 14.1 秒（雙方同時講話）的數字。回音抑制量是原本的回音比剩下的回音大多少，越大越好；PESQ 與 STOI 是輸出的女聲和原音相比的品質與清晰度。</p>
+<div class="scroll">
+<table>
+  <tr><th>設定</th><th>回音抑制量</th><th>近端語音 PESQ</th><th>STOI</th></tr>
+  <tr><td>未處理的麥克風訊號</td><td>0 dB</td><td>1.52</td><td>0.911</td></tr>
+  <tr><td>NLMS + Geigel 偵測器</td><td>−7.2 dB</td><td>1.23</td><td>0.905</td></tr>
+  <tr><td>NLMS + 殘餘回音估計控制步階</td><td>−2.1 dB</td><td>1.81</td><td>0.944</td></tr>
+  <tr><td>頻域 Kalman 濾波器</td><td>21.6 dB</td><td>3.95</td><td>0.997</td></tr>
+  <tr><td>頻域 Kalman + 殘餘回音抑制</td><td>23.8 dB</td><td>4.09</td><td>0.996</td></tr>
+  <tr><td>NLMS + 理想偵測器（NLMS 上限）</td><td>30.2 dB</td><td>4.20</td><td>0.998</td></tr>
+</table>
+</div>
+<p class="cap">參數只在這組語音上選定。換兩位說話者、換一條回音路徑、不再調參數時，結果仍然成立：頻域 Kalman 加殘餘回音抑制的回音抑制量 25.9 dB、PESQ 3.90（NLMS + Geigel 是 −5.8 dB、1.55）。PESQ 與 STOI 以開源套件計算，只作相對比較。</p>
+
+<p style="margin-top:16px"><img class="fig" src="results/figures/fig4_double_talk_methods.png" alt="五種作法在兩組語音上雙方同時講話時的回音抑制量與 PESQ" loading="lazy"></p>
+<p class="cap">藍色是用來選參數的語音，橘色是沒有調過參數的第二組語音。</p>
+
+<p style="margin-top:16px"><img class="fig" src="results/figures/fig2_double_talk.png" alt="雙方同時講話前後的係數誤差與回音抑制量" loading="lazy"></p>
+<p class="cap">上：濾波器離正確答案多遠（越低越好）。下：每 250 ms 的回音抑制量（越高越好），曲線中斷處是對方沒講話、沒有回音可量。灰色區間是雙方同時講話。黃線是頻域 Kalman + 殘餘回音抑制。</p>
+
+<h2>定點化：晶片上要用幾個位元</h2>
+<p><img class="fig" src="results/figures/fig3_word_length.png" alt="係數字長與回音消除量、與浮點模型一致程度的關係" loading="lazy"></p>
+<ul>
+  <li>係數只用 16 位元時，回音消除量少 7.9 dB：學習到後期，每次修正量小於最小刻度，被捨入成零，濾波器就停住了。19 位元以上與浮點模型相差不到 0.2 dB。</li>
+  <li>19 位元係數下，濾波器累加器實測最多用到 32 位元（理論最壞情況 43 位元），可以據此決定晶片要留多少保護位元。</li>
+  <li>每個取樣都需要的除法，改用查表加一次牛頓法求倒數（兩個乘法）後，結果與精確除法相差不到 0.1 dB。</li>
+</ul>
+
+<h2>這套做法對產品開發的用處</h2>
+<ol>
+  <li><b>移植前後逐筆比對。</b>浮點版本當標準答案，定點或晶片版本每輸出一筆都能對照；數值不一致時，馬上知道是哪一筆、哪一步出錯。</li>
+  <li><b>先用數據決定位元數。</b>在寫韌體之前，先量出係數、累加器、除法各需要多少精度，讓功耗、成本和效果的取捨有依據。</li>
+  <li><b>用固定情境提早找出弱點。</b>單邊講話、雙方同時講話等情境加上客觀指標，演算法每次修改都自動跑一遍，在試產前就發現退步。</li>
+</ol>
+
+<div class="limits">
+<h2>限制</h2>
+<ul>
+  <li>頻域 Kalman 在雙方同時講話時，係數仍會被女聲帶偏，250 Hz 以下最明顯，而且女聲講完後這個頻帶恢復得慢。15.5 秒男聲剛好以低頻為主，這 0.25 秒的回音只壓了約 11 dB（音量很小，一般音量下聽不太出來，是量測才看得到的弱點）；女聲講完後的最後 2 秒，回音抑制量（20.0 dB）也沒有比 NLMS + Geigel（20.8 dB）好。</li>
+  <li>回音路徑是合成的，沒有實機錄音，也沒有喇叭非線性與回音路徑改變的測試。</li>
+  <li>頻域 Kalman 與殘餘回音抑制只做在浮點模型；定點模型只涵蓋時域 NLMS。</li>
+  <li>殘餘回音抑制很簡單，沒有處理喇叭非線性，也沒有和產品級作法比較。</li>
+  <li>定點模型是 Python 整數模型，用來驗證算術與字長，不是 DSP 韌體。</li>
+</ul>
+</div>
+
+<h2>程式與完整說明</h2>
+<p>程式、77 項測試、所有數據與音檔：<a href="https://github.com/79729shen/nlms-aec-fixedpoint">github.com/79729shen/nlms-aec-fixedpoint</a>。說明文件（README）有完整的設定、驗證方法與各項結果。</p>
+
+<footer>
+語音素材取自 LibriSpeech（CC BY 4.0）與 LJ Speech（公有領域），標示見 data/ATTRIBUTION.md。程式碼以 MIT 授權釋出。本專案以 AI 程式助理（Claude）協作開發。
+</footer>
+
+</main>
+</body>
+</html>
