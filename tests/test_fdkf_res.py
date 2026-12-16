@@ -47,7 +47,7 @@ def test_stays_converged_through_a_strong_near_end_burst():
         m = (r["mis_n"] >= 32000) & (r["mis_n"] < 48000)
         return r["mis_db"][m].max()
 
-    assert worst(k) < -15           # measured: about -20 dB (it was -49 dB before the burst)
+    assert worst(k) < -15           # measured: about -25 dB (it was -51 dB before the burst)
     assert worst(nl) > worst(k) + 15 # measured: NLMS reaches about +6 dB
 
 

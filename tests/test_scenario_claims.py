@@ -106,7 +106,7 @@ def test_kalman_with_suppression_handles_double_talk(which, request):
     dt, st = slice(a, b), slice(a - 2 * FS, a)
     k = r["kalman"]
     er_kalman = _echo_reduction(sc, k, dt)
-    assert er_kalman > 20                                            # measured: about 22 dB (A), 22 dB (B)
+    assert er_kalman > 20                                            # measured: about 26 dB (A), 25 dB (B)
     assert er_kalman - _echo_reduction(sc, r["residual_echo"], dt) > 15
     G = res_gains(k["e"], to_q15(sc["x"]) / 32768.0, k["P"], k["block"])
     left = apply_gains(sc["echo"] - k["y"], G, k["block"])
