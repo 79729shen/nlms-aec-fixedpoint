@@ -66,7 +66,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   <div class="tile"><div class="n">34.2 dB</div><div class="t">只有對方講話時的回音消除量</div></div>
   <div class="tile"><div class="n">19 位元</div><div class="t">係數至少要這麼長，效果才和浮點幾乎相同</div></div>
   <div class="tile"><div class="n">77 項</div><div class="t">自動化測試，定點結果逐位元一致</div></div>
-  <div class="tile"><div class="n">1.23 → 4.09</div><div class="t">雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）</div></div>
+  <div class="tile"><div class="n">1.23 → 4.07</div><div class="t">雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）</div></div>
 </div>
 
 <h2>先聽聽看</h2>
@@ -90,7 +90,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   </div>
   <div class="track">
     <div class="name">③ 改善：頻域 Kalman 濾波器 + 殘餘回音抑制</div>
-    <div class="what">每個頻率各自決定學多快，近端講話的頻率自動放慢，不需要偵測器；剩下的回音再用逐頻率增益壓掉。開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後男聲很小聲。6 到 14 秒以女聲（我方講的話）為主；剩下的男聲平均比女聲小約 37 dB，音量開大、仔細聽仍可能聽到一點。</div>
+    <div class="what">每個頻率各自決定學多快，近端講話的頻率自動放慢，不需要偵測器；剩下的回音再用逐頻率增益壓掉。開頭 1 到 2 秒還聽得到較小聲的男聲（濾波器還在學），之後男聲很小聲。6 到 14 秒以女聲（我方講的話）為主；剩下的男聲平均比女聲小約 42 dB，音量開大、仔細聽仍可能聽到一點。</div>
     <audio controls preload="none" src="results/audio/11_out_kalman_res.wav"></audio>
   </div>
   <div class="track">
@@ -120,7 +120,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   </div>
   <div class="track">
     <div class="name">⑧ 頻域 Kalman + 殘餘回音抑制之後剩下的回音</div>
-    <div class="what">回音小很多，但不是完全消失：6 到 14 秒平均比 ⑥ 小約 24 dB（每 0.25 秒量一次，介於 18 到 39 dB）。響度大約每少 10 dB 減半，所以 24 dB 聽起來約剩 ⑥ 的五分之一，仍聽得到。</div>
+    <div class="what">回音小很多，但不是完全消失：6 到 14 秒平均比 ⑥ 小約 29 dB（每 0.25 秒量一次，介於 23 到 45 dB）。響度大約每少 10 dB 減半，所以 29 dB 聽起來約剩 ⑥ 的七分之一，音量開大仍聽得到。</div>
     <audio controls preload="none" src="results/audio/14_echo_left_kalman_res.wav"></audio>
   </div>
 </div>
@@ -133,12 +133,12 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   <tr><td>未處理的麥克風訊號</td><td>0 dB</td><td>1.52</td><td>0.911</td></tr>
   <tr><td>NLMS + Geigel 偵測器</td><td>−7.2 dB</td><td>1.23</td><td>0.905</td></tr>
   <tr><td>NLMS + 殘餘回音估計控制步階</td><td>−2.1 dB</td><td>1.81</td><td>0.944</td></tr>
-  <tr><td>頻域 Kalman 濾波器</td><td>21.6 dB</td><td>3.95</td><td>0.997</td></tr>
-  <tr><td>頻域 Kalman + 殘餘回音抑制</td><td>23.8 dB</td><td>4.09</td><td>0.996</td></tr>
+  <tr><td>頻域 Kalman 濾波器</td><td>25.9 dB</td><td>4.07</td><td>0.998</td></tr>
+  <tr><td>頻域 Kalman + 殘餘回音抑制</td><td>28.7 dB</td><td>4.07</td><td>0.997</td></tr>
   <tr><td>NLMS + 理想偵測器（NLMS 上限）</td><td>30.2 dB</td><td>4.20</td><td>0.998</td></tr>
 </table>
 </div>
-<p class="cap">參數只在這組語音上選定。換兩位說話者、換一條回音路徑、不再調參數時，結果仍然成立：頻域 Kalman 加殘餘回音抑制的回音抑制量 25.9 dB、PESQ 3.90（NLMS + Geigel 是 −5.8 dB、1.55）。PESQ 與 STOI 以開源套件計算，只作相對比較。</p>
+<p class="cap">參數只在這組語音上選定。換兩位說話者、換一條回音路徑、不再調參數時，結果仍然成立：頻域 Kalman 加殘餘回音抑制的回音抑制量 28.1 dB、PESQ 3.89（NLMS + Geigel 是 −5.8 dB、1.55）。PESQ 與 STOI 以開源套件計算，只作相對比較。</p>
 
 <p style="margin-top:16px"><img class="fig" src="results/figures/fig4_double_talk_methods.png" alt="五種作法在兩組語音上雙方同時講話時的回音抑制量與 PESQ" loading="lazy"></p>
 <p class="cap">藍色是用來選參數的語音，橘色是沒有調過參數的第二組語音。</p>
@@ -164,7 +164,6 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <div class="limits">
 <h2>限制</h2>
 <ul>
-  <li>頻域 Kalman 在雙方同時講話時，係數仍會被女聲帶偏，250 Hz 以下最明顯，而且女聲講完後這個頻帶恢復得慢。15.5 秒男聲剛好以低頻為主，這 0.25 秒的回音只壓了約 11 dB（音量很小，一般音量下聽不太出來，是量測才看得到的弱點）；女聲講完後的最後 2 秒，回音抑制量（20.0 dB）也沒有比 NLMS + Geigel（20.8 dB）好。</li>
   <li>回音路徑是合成的，沒有實機錄音，也沒有喇叭非線性與回音路徑改變的測試。</li>
   <li>頻域 Kalman 與殘餘回音抑制只做在浮點模型；定點模型只涵蓋時域 NLMS。</li>
   <li>殘餘回音抑制很簡單，沒有處理喇叭非線性，也沒有和產品級作法比較。</li>
