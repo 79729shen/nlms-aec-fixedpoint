@@ -1,0 +1,1607 @@
+{
+ "source": "Microsoft AEC Challenge, ICASSP 2022 blind test set (real recordings from many devices), https://github.com/microsoft/AEC-Challenge",
+ "selection": "per scenario, the first clips in sorted file order: far-end single talk 20 dev + 60 test, double talk 20 dev + 60 test, near-end single talk 10 dev + 30 test. Dev clips were used to choose settings, test clips only for the reported numbers.",
+ "audio_license": "The recordings are not redistributed here; tools/fetch_aec_challenge.py downloads them from the challenge repository, under that repository's terms.",
+ "clips": [
+  {
+   "name": "farend-singletalk_00113069-3e44-460a-be8d-9c252979a801",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/00113069-3e44-460a-be8d-9c252979a801_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/00113069-3e44-460a-be8d-9c252979a801_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_00dPPLGk2UutnxcOfe5zTw_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/00dPPLGk2UutnxcOfe5zTw_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/00dPPLGk2UutnxcOfe5zTw_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_01866103-b85f-468a-94df-6becff38f663_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/01866103-b85f-468a-94df-6becff38f663_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/01866103-b85f-468a-94df-6becff38f663_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_02462e78-f05c-4ea4-be89-f69f283f6d1c",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/02462e78-f05c-4ea4-be89-f69f283f6d1c_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/02462e78-f05c-4ea4-be89-f69f283f6d1c_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_041fc379-f23d-4b00-ad7e-41104440307a",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/041fc379-f23d-4b00-ad7e-41104440307a_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/041fc379-f23d-4b00-ad7e-41104440307a_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_077f1670-4c0c-4e09-92ef-2c1c3dc0bc22_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/077f1670-4c0c-4e09-92ef-2c1c3dc0bc22_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/077f1670-4c0c-4e09-92ef-2c1c3dc0bc22_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_07bf4531-cb93-462c-8e4c-ff8daa422461",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/07bf4531-cb93-462c-8e4c-ff8daa422461_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/07bf4531-cb93-462c-8e4c-ff8daa422461_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0LjSIBZX0U2UziIEDluI0A_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0LjSIBZX0U2UziIEDluI0A_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0LjSIBZX0U2UziIEDluI0A_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0ULb7yhaREWtC0TkByLxxw",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0ULb7yhaREWtC0TkByLxxw_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0ULb7yhaREWtC0TkByLxxw_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0ULb7yhaREWtC0TkByLxxw_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0ULb7yhaREWtC0TkByLxxw_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0ULb7yhaREWtC0TkByLxxw_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0a6a850e-6ae2-4aff-aafe-9c100b10cc78",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0a6a850e-6ae2-4aff-aafe-9c100b10cc78_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0a6a850e-6ae2-4aff-aafe-9c100b10cc78_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0af0f965-0307-492a-a4be-167a5b1e93a9_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0af0f965-0307-492a-a4be-167a5b1e93a9_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0af0f965-0307-492a-a4be-167a5b1e93a9_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0b35c31b-ae40-4a3e-b36b-92984e1c161a_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0b35c31b-ae40-4a3e-b36b-92984e1c161a_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0b35c31b-ae40-4a3e-b36b-92984e1c161a_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0b8986a1-a5f8-483a-8192-278401d07ddf",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0b8986a1-a5f8-483a-8192-278401d07ddf_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0b8986a1-a5f8-483a-8192-278401d07ddf_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0bb0ya0TuUGN0849UmKk6Q_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0bb0ya0TuUGN0849UmKk6Q_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0bb0ya0TuUGN0849UmKk6Q_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0be5cb95-b3b9-482b-ab84-5b426e217e3b",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0be5cb95-b3b9-482b-ab84-5b426e217e3b_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0be5cb95-b3b9-482b-ab84-5b426e217e3b_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0e014c0c-b971-4561-b9ca-bbe1b14de46e",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0e014c0c-b971-4561-b9ca-bbe1b14de46e_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0e014c0c-b971-4561-b9ca-bbe1b14de46e_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0f388840-e084-4081-b2a9-b0ca5582083e",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0f388840-e084-4081-b2a9-b0ca5582083e_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0f388840-e084-4081-b2a9-b0ca5582083e_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0lFpo0iOFkqIrv7Erv6XYQ_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0lFpo0iOFkqIrv7Erv6XYQ_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0lFpo0iOFkqIrv7Erv6XYQ_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_0vasgNSnW02iQI94dJaFvw_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/0vasgNSnW02iQI94dJaFvw_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/0vasgNSnW02iQI94dJaFvw_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_12a5d877-8c56-4238-a953-cdc2e710fd6e_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/12a5d877-8c56-4238-a953-cdc2e710fd6e_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/12a5d877-8c56-4238-a953-cdc2e710fd6e_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1347dAnWj0modBOJMiYkHQ_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1347dAnWj0modBOJMiYkHQ_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1347dAnWj0modBOJMiYkHQ_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1b326f3a-3eea-431b-81ba-699da05d8a29_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1b326f3a-3eea-431b-81ba-699da05d8a29_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1b326f3a-3eea-431b-81ba-699da05d8a29_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1d3f18bb-59e7-49ef-b3d4-4ba25e352f3a",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1d3f18bb-59e7-49ef-b3d4-4ba25e352f3a_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1d3f18bb-59e7-49ef-b3d4-4ba25e352f3a_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1ed9cf1a-6dfc-4949-9312-f935442facbb_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1ed9cf1a-6dfc-4949-9312-f935442facbb_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1ed9cf1a-6dfc-4949-9312-f935442facbb_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1ef34b49-85bb-42a9-af64-c80d4de8e722",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1ef34b49-85bb-42a9-af64-c80d4de8e722_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1ef34b49-85bb-42a9-af64-c80d4de8e722_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_1zXJEwIzT0qOlCpsgYTmNw",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/1zXJEwIzT0qOlCpsgYTmNw_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/1zXJEwIzT0qOlCpsgYTmNw_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_2095d095-89af-42fd-809a-a12396f3fd85_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/2095d095-89af-42fd-809a-a12396f3fd85_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/2095d095-89af-42fd-809a-a12396f3fd85_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_20cYb9TPokKIEn00dYin5g_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/20cYb9TPokKIEn00dYin5g_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/20cYb9TPokKIEn00dYin5g_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_221aeb03-e689-4ca0-87c5-fabbd3d47106",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/221aeb03-e689-4ca0-87c5-fabbd3d47106_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/221aeb03-e689-4ca0-87c5-fabbd3d47106_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_24Szz4pBLUKhfQZiTEzNaA",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/24Szz4pBLUKhfQZiTEzNaA_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/24Szz4pBLUKhfQZiTEzNaA_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_24c26062-8ff1-4d22-8d18-713c43ee6120",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/24c26062-8ff1-4d22-8d18-713c43ee6120_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/24c26062-8ff1-4d22-8d18-713c43ee6120_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_24c9463f-614f-4977-ac6d-4f46fa0d58cb",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/24c9463f-614f-4977-ac6d-4f46fa0d58cb_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/24c9463f-614f-4977-ac6d-4f46fa0d58cb_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_25dfdf9e-423e-4fca-8165-c21c8d45331e_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_26767852-6851-4727-bf47-5ddad02ff936",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/26767852-6851-4727-bf47-5ddad02ff936_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/26767852-6851-4727-bf47-5ddad02ff936_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_29c8fefb-8fe0-4a64-8984-f785dcdae733_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_2cfe9164-cd5a-4d87-8df8-d45bed5249af",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_2xBp4R30R062sNzEPhHqyw_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/2xBp4R30R062sNzEPhHqyw_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/2xBp4R30R062sNzEPhHqyw_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_31d419c7-5159-4159-a85c-74587b5a6444_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/31d419c7-5159-4159-a85c-74587b5a6444_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/31d419c7-5159-4159-a85c-74587b5a6444_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_326e10d6-8a8d-41f7-8f5a-2fde2db5883f",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/326e10d6-8a8d-41f7-8f5a-2fde2db5883f_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/326e10d6-8a8d-41f7-8f5a-2fde2db5883f_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_336f2ca6-6c52-4f38-bb92-06bb9c807c50",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/336f2ca6-6c52-4f38-bb92-06bb9c807c50_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/336f2ca6-6c52-4f38-bb92-06bb9c807c50_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_35eb005a-b0b6-4f57-8ea1-eaa4d6f121c6_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/35eb005a-b0b6-4f57-8ea1-eaa4d6f121c6_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/35eb005a-b0b6-4f57-8ea1-eaa4d6f121c6_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3B1yxfIr0ES2ZcEA0BuU2A_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3B1yxfIr0ES2ZcEA0BuU2A_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3B1yxfIr0ES2ZcEA0BuU2A_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3D7qtS7l0kOKnPXLYC6mvg_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3D7qtS7l0kOKnPXLYC6mvg_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3D7qtS7l0kOKnPXLYC6mvg_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3JlIM0MuPEyHVNnA0gUySA",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3JlIM0MuPEyHVNnA0gUySA_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3JlIM0MuPEyHVNnA0gUySA_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3JlIM0MuPEyHVNnA0gUySA_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3JlIM0MuPEyHVNnA0gUySA_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3JlIM0MuPEyHVNnA0gUySA_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_3ofKmAIYzkCKtwsGuLecLQ_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/3ofKmAIYzkCKtwsGuLecLQ_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/3ofKmAIYzkCKtwsGuLecLQ_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_40a2ca5b-ca7e-46d1-bcda-84c1d593d945",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/40a2ca5b-ca7e-46d1-bcda-84c1d593d945_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/40a2ca5b-ca7e-46d1-bcda-84c1d593d945_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_40b478a5-88f6-494a-971e-d027959600eb_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/40b478a5-88f6-494a-971e-d027959600eb_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/40b478a5-88f6-494a-971e-d027959600eb_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_423ad76d-2eb8-4cc7-b628-0e6572056a42_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/423ad76d-2eb8-4cc7-b628-0e6572056a42_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/423ad76d-2eb8-4cc7-b628-0e6572056a42_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_43474554-e87c-4e50-9c97-7347a6c7e6c9",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/43474554-e87c-4e50-9c97-7347a6c7e6c9_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/43474554-e87c-4e50-9c97-7347a6c7e6c9_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_43474554-e87c-4e50-9c97-7347a6c7e6c9_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/43474554-e87c-4e50-9c97-7347a6c7e6c9_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/43474554-e87c-4e50-9c97-7347a6c7e6c9_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_43889254-059b-4a4d-bcfd-9b14c0f8786e",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/43889254-059b-4a4d-bcfd-9b14c0f8786e_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/43889254-059b-4a4d-bcfd-9b14c0f8786e_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_457d39cb-69df-44e9-8402-fdce0a45c564",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/457d39cb-69df-44e9-8402-fdce0a45c564_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/457d39cb-69df-44e9-8402-fdce0a45c564_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_49b65551-80db-456d-b32d-21eca88ec2c6_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/49b65551-80db-456d-b32d-21eca88ec2c6_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/49b65551-80db-456d-b32d-21eca88ec2c6_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_4cxEoH8m9UaIfz3m3xMLyw",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/4cxEoH8m9UaIfz3m3xMLyw_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/4cxEoH8m9UaIfz3m3xMLyw_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_4e97094e-1d82-4527-aace-ff50442a84ac_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/4e97094e-1d82-4527-aace-ff50442a84ac_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/4e97094e-1d82-4527-aace-ff50442a84ac_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_500bf809-a310-4423-a3cb-1527ee02068e_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/500bf809-a310-4423-a3cb-1527ee02068e_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/500bf809-a310-4423-a3cb-1527ee02068e_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_500e6215-3a18-4554-9c24-0fde1421f248",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/500e6215-3a18-4554-9c24-0fde1421f248_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/500e6215-3a18-4554-9c24-0fde1421f248_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_519e2c83-7d58-403f-b362-281d775d9443",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/519e2c83-7d58-403f-b362-281d775d9443_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/519e2c83-7d58-403f-b362-281d775d9443_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_524a5293-c812-4020-86f8-d8fe7f4e1e9a_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/524a5293-c812-4020-86f8-d8fe7f4e1e9a_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/524a5293-c812-4020-86f8-d8fe7f4e1e9a_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_54483714-ace5-4941-9367-b9383ee0e599",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/54483714-ace5-4941-9367-b9383ee0e599_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/54483714-ace5-4941-9367-b9383ee0e599_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_55cf84c2-40f0-4f5b-bdd4-9b61e82a281c_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/55cf84c2-40f0-4f5b-bdd4-9b61e82a281c_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/55cf84c2-40f0-4f5b-bdd4-9b61e82a281c_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_57caa6f8-845a-45ed-b5a0-0b84b199e9f8_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/57caa6f8-845a-45ed-b5a0-0b84b199e9f8_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/57caa6f8-845a-45ed-b5a0-0b84b199e9f8_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_58f8f35e-4d15-48fe-9b8e-23c07ae7e3df",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/58f8f35e-4d15-48fe-9b8e-23c07ae7e3df_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/58f8f35e-4d15-48fe-9b8e-23c07ae7e3df_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_5b90cd69-630b-43c9-8b44-847f17cd0eaf",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/5b90cd69-630b-43c9-8b44-847f17cd0eaf_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/5b90cd69-630b-43c9-8b44-847f17cd0eaf_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_5c13fc8e-8647-4928-b9d1-3d2848e2449d",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/5c13fc8e-8647-4928-b9d1-3d2848e2449d_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/5c13fc8e-8647-4928-b9d1-3d2848e2449d_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_612cadf5-e153-4b1b-8391-7a17caa27b62",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_612cadf5-e153-4b1b-8391-7a17caa27b62_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_613e664c-4fcf-4ca4-a32f-9775b1cd4329",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/613e664c-4fcf-4ca4-a32f-9775b1cd4329_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/613e664c-4fcf-4ca4-a32f-9775b1cd4329_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_61ZVCsGi2EWf0aLEvXFnZA_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/61ZVCsGi2EWf0aLEvXFnZA_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/61ZVCsGi2EWf0aLEvXFnZA_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_61e96c7d-ea7a-4451-a7f5-3c0516ab7647_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/61e96c7d-ea7a-4451-a7f5-3c0516ab7647_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/61e96c7d-ea7a-4451-a7f5-3c0516ab7647_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_623d7496-f388-477c-b083-7ad8ba40e3c5_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/623d7496-f388-477c-b083-7ad8ba40e3c5_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/623d7496-f388-477c-b083-7ad8ba40e3c5_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_63faa42b-4fa1-42d0-bd9a-42e7226fc0a1",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/63faa42b-4fa1-42d0-bd9a-42e7226fc0a1_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/63faa42b-4fa1-42d0-bd9a-42e7226fc0a1_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_640da065-dea8-46d4-9fbf-6e75c00ce5aa_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/640da065-dea8-46d4-9fbf-6e75c00ce5aa_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/640da065-dea8-46d4-9fbf-6e75c00ce5aa_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_64c6433e-becc-4ca4-8944-c1eaa9cb15cd",
+   "scenario": "farend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/64c6433e-becc-4ca4-8944-c1eaa9cb15cd_farend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/64c6433e-becc-4ca4-8944-c1eaa9cb15cd_farend-singletalk_mic.wav"
+  },
+  {
+   "name": "farend-singletalk_650d940b-a421-4357-bfdb-bbbdc9ecc0a7_mv",
+   "scenario": "farend-singletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/farend-singletalk/650d940b-a421-4357-bfdb-bbbdc9ecc0a7_farend-singletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/farend-singletalk/650d940b-a421-4357-bfdb-bbbdc9ecc0a7_farend-singletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_00113069-3e44-460a-be8d-9c252979a801",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/00113069-3e44-460a-be8d-9c252979a801_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/00113069-3e44-460a-be8d-9c252979a801_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_00dPPLGk2UutnxcOfe5zTw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/00dPPLGk2UutnxcOfe5zTw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/00dPPLGk2UutnxcOfe5zTw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_02462e78-f05c-4ea4-be89-f69f283f6d1c",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/02462e78-f05c-4ea4-be89-f69f283f6d1c_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/02462e78-f05c-4ea4-be89-f69f283f6d1c_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_041fc379-f23d-4b00-ad7e-41104440307a",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/041fc379-f23d-4b00-ad7e-41104440307a_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/041fc379-f23d-4b00-ad7e-41104440307a_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_07Psr2RgdUi9314NjGXFdw",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/07Psr2RgdUi9314NjGXFdw_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/07Psr2RgdUi9314NjGXFdw_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_07Psr2RgdUi9314NjGXFdw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/07Psr2RgdUi9314NjGXFdw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/07Psr2RgdUi9314NjGXFdw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_07bf4531-cb93-462c-8e4c-ff8daa422461",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/07bf4531-cb93-462c-8e4c-ff8daa422461_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/07bf4531-cb93-462c-8e4c-ff8daa422461_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0LjSIBZX0U2UziIEDluI0A_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0LjSIBZX0U2UziIEDluI0A_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0LjSIBZX0U2UziIEDluI0A_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_0a6a850e-6ae2-4aff-aafe-9c100b10cc78",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0a6a850e-6ae2-4aff-aafe-9c100b10cc78_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0a6a850e-6ae2-4aff-aafe-9c100b10cc78_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0b35c31b-ae40-4a3e-b36b-92984e1c161a_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0b35c31b-ae40-4a3e-b36b-92984e1c161a_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0b35c31b-ae40-4a3e-b36b-92984e1c161a_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_0b8986a1-a5f8-483a-8192-278401d07ddf",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0b8986a1-a5f8-483a-8192-278401d07ddf_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0b8986a1-a5f8-483a-8192-278401d07ddf_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0bb0ya0TuUGN0849UmKk6Q_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0bb0ya0TuUGN0849UmKk6Q_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0bb0ya0TuUGN0849UmKk6Q_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_0cbc6ee3-99bf-4599-9fd5-2937a6414233",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0cbc6ee3-99bf-4599-9fd5-2937a6414233_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0cbc6ee3-99bf-4599-9fd5-2937a6414233_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0e014c0c-b971-4561-b9ca-bbe1b14de46e",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0e014c0c-b971-4561-b9ca-bbe1b14de46e_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0e014c0c-b971-4561-b9ca-bbe1b14de46e_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0lFpo0iOFkqIrv7Erv6XYQ",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0lFpo0iOFkqIrv7Erv6XYQ_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0lFpo0iOFkqIrv7Erv6XYQ_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_0lFpo0iOFkqIrv7Erv6XYQ_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0lFpo0iOFkqIrv7Erv6XYQ_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0lFpo0iOFkqIrv7Erv6XYQ_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_0vasgNSnW02iQI94dJaFvw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/0vasgNSnW02iQI94dJaFvw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/0vasgNSnW02iQI94dJaFvw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_1347dAnWj0modBOJMiYkHQ_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/1347dAnWj0modBOJMiYkHQ_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/1347dAnWj0modBOJMiYkHQ_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_1YFaxTZR9k6Wi0ga8lh2MQ",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/1YFaxTZR9k6Wi0ga8lh2MQ_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/1YFaxTZR9k6Wi0ga8lh2MQ_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_1YFaxTZR9k6Wi0ga8lh2MQ_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/1YFaxTZR9k6Wi0ga8lh2MQ_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/1YFaxTZR9k6Wi0ga8lh2MQ_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_1zXJEwIzT0qOlCpsgYTmNw",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/1zXJEwIzT0qOlCpsgYTmNw_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/1zXJEwIzT0qOlCpsgYTmNw_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_1zXJEwIzT0qOlCpsgYTmNw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/1zXJEwIzT0qOlCpsgYTmNw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/1zXJEwIzT0qOlCpsgYTmNw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_20cYb9TPokKIEn00dYin5g_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/20cYb9TPokKIEn00dYin5g_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/20cYb9TPokKIEn00dYin5g_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_221aeb03-e689-4ca0-87c5-fabbd3d47106",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/221aeb03-e689-4ca0-87c5-fabbd3d47106_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/221aeb03-e689-4ca0-87c5-fabbd3d47106_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_24Szz4pBLUKhfQZiTEzNaA",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/24Szz4pBLUKhfQZiTEzNaA_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/24Szz4pBLUKhfQZiTEzNaA_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_24c9463f-614f-4977-ac6d-4f46fa0d58cb",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/24c9463f-614f-4977-ac6d-4f46fa0d58cb_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/24c9463f-614f-4977-ac6d-4f46fa0d58cb_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_25a731c6-c25c-489d-bb50-aa08216f2076",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/25a731c6-c25c-489d-bb50-aa08216f2076_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/25a731c6-c25c-489d-bb50-aa08216f2076_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_25dfdf9e-423e-4fca-8165-c21c8d45331e_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_29c8fefb-8fe0-4a64-8984-f785dcdae733_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_2cfe9164-cd5a-4d87-8df8-d45bed5249af",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_2xBp4R30R062sNzEPhHqyw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/2xBp4R30R062sNzEPhHqyw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/2xBp4R30R062sNzEPhHqyw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_3JlIM0MuPEyHVNnA0gUySA",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3JlIM0MuPEyHVNnA0gUySA_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3JlIM0MuPEyHVNnA0gUySA_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_3JlIM0MuPEyHVNnA0gUySA_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3JlIM0MuPEyHVNnA0gUySA_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3JlIM0MuPEyHVNnA0gUySA_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_3b3462e2-4b19-46c3-947f-6857d1d2a2a2_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3b3462e2-4b19-46c3-947f-6857d1d2a2a2_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3b3462e2-4b19-46c3-947f-6857d1d2a2a2_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3c1a29d1-93a6-4ae8-ac1e-178b9a8075ff_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3fb0f6c2-9c7f-4b4f-be63-f2fd8de8e71e_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_3ofKmAIYzkCKtwsGuLecLQ_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/3ofKmAIYzkCKtwsGuLecLQ_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/3ofKmAIYzkCKtwsGuLecLQ_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_432dee9c-ef7a-4494-82db-60b82648e236",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/432dee9c-ef7a-4494-82db-60b82648e236_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/432dee9c-ef7a-4494-82db-60b82648e236_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_48a23cd6-d673-45d6-bb68-dc5c6dd9d794",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/48a23cd6-d673-45d6-bb68-dc5c6dd9d794_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/48a23cd6-d673-45d6-bb68-dc5c6dd9d794_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_49b65551-80db-456d-b32d-21eca88ec2c6_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/49b65551-80db-456d-b32d-21eca88ec2c6_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/49b65551-80db-456d-b32d-21eca88ec2c6_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_4d7df335-c67f-433b-bce8-672fb04d1432",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/4d7df335-c67f-433b-bce8-672fb04d1432_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/4d7df335-c67f-433b-bce8-672fb04d1432_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_524a5293-c812-4020-86f8-d8fe7f4e1e9a_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/524a5293-c812-4020-86f8-d8fe7f4e1e9a_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/524a5293-c812-4020-86f8-d8fe7f4e1e9a_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_5415e1ff-e015-415b-8b42-915fb9b8a5fd",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5415e1ff-e015-415b-8b42-915fb9b8a5fd_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5415e1ff-e015-415b-8b42-915fb9b8a5fd_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_54483714-ace5-4941-9367-b9383ee0e599",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/54483714-ace5-4941-9367-b9383ee0e599_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/54483714-ace5-4941-9367-b9383ee0e599_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_5671bbb1-f769-463a-8586-4e9894b31e06_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5671bbb1-f769-463a-8586-4e9894b31e06_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5671bbb1-f769-463a-8586-4e9894b31e06_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_58f8f35e-4d15-48fe-9b8e-23c07ae7e3df",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/58f8f35e-4d15-48fe-9b8e-23c07ae7e3df_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/58f8f35e-4d15-48fe-9b8e-23c07ae7e3df_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_59de7f03-de54-4c4e-9930-5ae47df85d79",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/59de7f03-de54-4c4e-9930-5ae47df85d79_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/59de7f03-de54-4c4e-9930-5ae47df85d79_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_5OQsFeFzZEmhAuvcxFCqjA",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5OQsFeFzZEmhAuvcxFCqjA_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5OQsFeFzZEmhAuvcxFCqjA_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_5OQsFeFzZEmhAuvcxFCqjA_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5OQsFeFzZEmhAuvcxFCqjA_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5OQsFeFzZEmhAuvcxFCqjA_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_5b90cd69-630b-43c9-8b44-847f17cd0eaf",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5b90cd69-630b-43c9-8b44-847f17cd0eaf_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5b90cd69-630b-43c9-8b44-847f17cd0eaf_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_5c13fc8e-8647-4928-b9d1-3d2848e2449d",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5c13fc8e-8647-4928-b9d1-3d2848e2449d_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5c13fc8e-8647-4928-b9d1-3d2848e2449d_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_5d7c360b-200f-457d-869e-5774e50b398b_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/5d7c360b-200f-457d-869e-5774e50b398b_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/5d7c360b-200f-457d-869e-5774e50b398b_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_612cadf5-e153-4b1b-8391-7a17caa27b62",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_612cadf5-e153-4b1b-8391-7a17caa27b62_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/612cadf5-e153-4b1b-8391-7a17caa27b62_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_61ZVCsGi2EWf0aLEvXFnZA_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/61ZVCsGi2EWf0aLEvXFnZA_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/61ZVCsGi2EWf0aLEvXFnZA_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_623d7496-f388-477c-b083-7ad8ba40e3c5_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/623d7496-f388-477c-b083-7ad8ba40e3c5_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/623d7496-f388-477c-b083-7ad8ba40e3c5_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_63627ea3-2e23-4c26-a064-75c00a130d21",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/63627ea3-2e23-4c26-a064-75c00a130d21_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/63627ea3-2e23-4c26-a064-75c00a130d21_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_63627ea3-2e23-4c26-a064-75c00a130d21_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/63627ea3-2e23-4c26-a064-75c00a130d21_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/63627ea3-2e23-4c26-a064-75c00a130d21_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_640da065-dea8-46d4-9fbf-6e75c00ce5aa_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/640da065-dea8-46d4-9fbf-6e75c00ce5aa_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/640da065-dea8-46d4-9fbf-6e75c00ce5aa_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_64c6433e-becc-4ca4-8944-c1eaa9cb15cd",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/64c6433e-becc-4ca4-8944-c1eaa9cb15cd_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/64c6433e-becc-4ca4-8944-c1eaa9cb15cd_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_650d940b-a421-4357-bfdb-bbbdc9ecc0a7_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/650d940b-a421-4357-bfdb-bbbdc9ecc0a7_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/650d940b-a421-4357-bfdb-bbbdc9ecc0a7_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_660f7b5f-7c7d-41a5-8097-aa08692b200a",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/660f7b5f-7c7d-41a5-8097-aa08692b200a_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/660f7b5f-7c7d-41a5-8097-aa08692b200a_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_66fc261e-f820-4fb3-bd9a-f74a19f37da8",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/66fc261e-f820-4fb3-bd9a-f74a19f37da8_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/66fc261e-f820-4fb3-bd9a-f74a19f37da8_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_6JqPHKd94kuCjtyn10XQAA",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/6JqPHKd94kuCjtyn10XQAA_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/6JqPHKd94kuCjtyn10XQAA_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_6cd058de-1ee1-404d-a558-d96b989f2759_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/6cd058de-1ee1-404d-a558-d96b989f2759_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/6cd058de-1ee1-404d-a558-d96b989f2759_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_6e1jpbo0VU21AO5to1vBmA",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/6e1jpbo0VU21AO5to1vBmA_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/6e1jpbo0VU21AO5to1vBmA_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_6ea0d9ad-3574-481b-9b0e-71fb01c69003",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/6ea0d9ad-3574-481b-9b0e-71fb01c69003_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/6ea0d9ad-3574-481b-9b0e-71fb01c69003_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_711f7e83-58fa-4497-ab5b-02735d703e79_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/711f7e83-58fa-4497-ab5b-02735d703e79_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/711f7e83-58fa-4497-ab5b-02735d703e79_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_72Lm10E8jk09qf9R2WWApQ_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/72Lm10E8jk09qf9R2WWApQ_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/72Lm10E8jk09qf9R2WWApQ_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_74253510-cf99-4db7-a97b-f1e43fe70185",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/74253510-cf99-4db7-a97b-f1e43fe70185_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/74253510-cf99-4db7-a97b-f1e43fe70185_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_74e17c6e-1893-4311-8928-397add19d168_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/74e17c6e-1893-4311-8928-397add19d168_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/74e17c6e-1893-4311-8928-397add19d168_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_78f3b994-6c22-4307-8ea0-6d5aff2e71a9",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/78f3b994-6c22-4307-8ea0-6d5aff2e71a9_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/78f3b994-6c22-4307-8ea0-6d5aff2e71a9_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_79MD0nNgTkW2O4aixvphqw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/79MD0nNgTkW2O4aixvphqw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/79MD0nNgTkW2O4aixvphqw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_7XhT4tyJJU2HCfBLxP8TMw_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/7XhT4tyJJU2HCfBLxP8TMw_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/7XhT4tyJJU2HCfBLxP8TMw_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_7Y9EqBeULUWOsAlb0drGGw",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/7Y9EqBeULUWOsAlb0drGGw_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/7Y9EqBeULUWOsAlb0drGGw_doubletalk_mic.wav"
+  },
+  {
+   "name": "doubletalk_7ubknPx2SkyvxYu0c5LngA_mv",
+   "scenario": "doubletalk",
+   "movement": true,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/7ubknPx2SkyvxYu0c5LngA_doubletalk-with-movement_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/7ubknPx2SkyvxYu0c5LngA_doubletalk-with-movement_mic.wav"
+  },
+  {
+   "name": "doubletalk_81242f1e-ec32-4b41-81b5-5c17923c3820",
+   "scenario": "doubletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/doubletalk/81242f1e-ec32-4b41-81b5-5c17923c3820_doubletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/doubletalk/81242f1e-ec32-4b41-81b5-5c17923c3820_doubletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_03d6ced2-3cc1-4b32-bcea-770fe2d260ff",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/03d6ced2-3cc1-4b32-bcea-770fe2d260ff_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/03d6ced2-3cc1-4b32-bcea-770fe2d260ff_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_07Psr2RgdUi9314NjGXFdw",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/07Psr2RgdUi9314NjGXFdw_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/07Psr2RgdUi9314NjGXFdw_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_07ca291e-ad71-4c1f-acc1-646da8241add",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/07ca291e-ad71-4c1f-acc1-646da8241add_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/07ca291e-ad71-4c1f-acc1-646da8241add_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_08SV1rXV0E05At4fyKsulw",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/08SV1rXV0E05At4fyKsulw_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/08SV1rXV0E05At4fyKsulw_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_08d9b874-7136-4e01-a75c-7080f3240fcf",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/08d9b874-7136-4e01-a75c-7080f3240fcf_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/08d9b874-7136-4e01-a75c-7080f3240fcf_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_0VdAh1ZrzEyeExh5NjWA1w",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/0VdAh1ZrzEyeExh5NjWA1w_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/0VdAh1ZrzEyeExh5NjWA1w_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_0b97fb2f-726c-405f-8056-9f87dd7c7301",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/0b97fb2f-726c-405f-8056-9f87dd7c7301_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/0b97fb2f-726c-405f-8056-9f87dd7c7301_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_0bc1ec70-901d-4d67-8184-431dfb1b7881",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/0bc1ec70-901d-4d67-8184-431dfb1b7881_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/0bc1ec70-901d-4d67-8184-431dfb1b7881_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_0f246119-b863-419a-b9f2-bb7d6eb694d6",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/0f246119-b863-419a-b9f2-bb7d6eb694d6_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/0f246119-b863-419a-b9f2-bb7d6eb694d6_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_0lFpo0iOFkqIrv7Erv6XYQ",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "dev",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/0lFpo0iOFkqIrv7Erv6XYQ_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/0lFpo0iOFkqIrv7Erv6XYQ_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_16VGwgJAEUyh30mVBBPNdA",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/16VGwgJAEUyh30mVBBPNdA_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/16VGwgJAEUyh30mVBBPNdA_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_17c88e96-ad1e-42e0-82c9-2d164c5d821a",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/17c88e96-ad1e-42e0-82c9-2d164c5d821a_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/17c88e96-ad1e-42e0-82c9-2d164c5d821a_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_1KjJFzxa90SpykahMchygQ",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/1KjJFzxa90SpykahMchygQ_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/1KjJFzxa90SpykahMchygQ_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_1YFaxTZR9k6Wi0ga8lh2MQ",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/1YFaxTZR9k6Wi0ga8lh2MQ_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/1YFaxTZR9k6Wi0ga8lh2MQ_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_1zXJEwIzT0qOlCpsgYTmNw",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/1zXJEwIzT0qOlCpsgYTmNw_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/1zXJEwIzT0qOlCpsgYTmNw_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_20cYb9TPokKIEn00dYin5g",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/20cYb9TPokKIEn00dYin5g_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/20cYb9TPokKIEn00dYin5g_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_23aff8e4-dcfb-4e69-8c12-ea4faf75dd38",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/23aff8e4-dcfb-4e69-8c12-ea4faf75dd38_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/23aff8e4-dcfb-4e69-8c12-ea4faf75dd38_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_25a731c6-c25c-489d-bb50-aa08216f2076",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/25a731c6-c25c-489d-bb50-aa08216f2076_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/25a731c6-c25c-489d-bb50-aa08216f2076_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_25dfdf9e-423e-4fca-8165-c21c8d45331e",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/25dfdf9e-423e-4fca-8165-c21c8d45331e_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_28b65566-4463-4503-9515-39ba0360ed62",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/28b65566-4463-4503-9515-39ba0360ed62_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/28b65566-4463-4503-9515-39ba0360ed62_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/28d1e2f3-ee9c-45c8-bbaa-ccf747cdafd7_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_29c8fefb-8fe0-4a64-8984-f785dcdae733",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/29c8fefb-8fe0-4a64-8984-f785dcdae733_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_2cfe9164-cd5a-4d87-8df8-d45bed5249af",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/2cfe9164-cd5a-4d87-8df8-d45bed5249af_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/2de9bb6c-6a30-4dfa-8bf0-2d21eb4bf799_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_36626bd4-7322-4b94-84d2-1152a8172fc2",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/36626bd4-7322-4b94-84d2-1152a8172fc2_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/36626bd4-7322-4b94-84d2-1152a8172fc2_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_3751aad0-45fd-459a-ab33-a2c593aa7ab5",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/3751aad0-45fd-459a-ab33-a2c593aa7ab5_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/3751aad0-45fd-459a-ab33-a2c593aa7ab5_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_38fb0b9d-db9d-4078-ab48-367b73092107",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/38fb0b9d-db9d-4078-ab48-367b73092107_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/38fb0b9d-db9d-4078-ab48-367b73092107_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_3D7qtS7l0kOKnPXLYC6mvg",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/3D7qtS7l0kOKnPXLYC6mvg_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/3D7qtS7l0kOKnPXLYC6mvg_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_3a47e2dc-ec7d-49d7-a0f6-545dbda9aa9d",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/3a47e2dc-ec7d-49d7-a0f6-545dbda9aa9d_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/3a47e2dc-ec7d-49d7-a0f6-545dbda9aa9d_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_3b3462e2-4b19-46c3-947f-6857d1d2a2a2",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/3b3462e2-4b19-46c3-947f-6857d1d2a2a2_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/3b3462e2-4b19-46c3-947f-6857d1d2a2a2_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_3b3bb5ef-b046-4c0a-a983-cf560b818866",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/3b3bb5ef-b046-4c0a-a983-cf560b818866_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/3b3bb5ef-b046-4c0a-a983-cf560b818866_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_432dee9c-ef7a-4494-82db-60b82648e236",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/432dee9c-ef7a-4494-82db-60b82648e236_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/432dee9c-ef7a-4494-82db-60b82648e236_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_48a23cd6-d673-45d6-bb68-dc5c6dd9d794",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/48a23cd6-d673-45d6-bb68-dc5c6dd9d794_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/48a23cd6-d673-45d6-bb68-dc5c6dd9d794_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_4c5c2a49-09d4-47b6-936c-e6eaeaba0d65",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/4c5c2a49-09d4-47b6-936c-e6eaeaba0d65_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/4c5c2a49-09d4-47b6-936c-e6eaeaba0d65_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_4d7df335-c67f-433b-bce8-672fb04d1432",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/4d7df335-c67f-433b-bce8-672fb04d1432_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/4d7df335-c67f-433b-bce8-672fb04d1432_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_4zXy6xejsU6EnUC3YEKBoQ",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/4zXy6xejsU6EnUC3YEKBoQ_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/4zXy6xejsU6EnUC3YEKBoQ_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_50uQIhUT2UCmIUKjhtxJeg",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/50uQIhUT2UCmIUKjhtxJeg_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/50uQIhUT2UCmIUKjhtxJeg_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_51284822-d058-4b96-8ea7-bf55168fd051",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/51284822-d058-4b96-8ea7-bf55168fd051_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/51284822-d058-4b96-8ea7-bf55168fd051_nearend-singletalk_mic.wav"
+  },
+  {
+   "name": "nearend-singletalk_5415e1ff-e015-415b-8b42-915fb9b8a5fd",
+   "scenario": "nearend-singletalk",
+   "movement": false,
+   "split": "test",
+   "lpb": "datasets/test_set_icassp2022/nearend-singletalk/5415e1ff-e015-415b-8b42-915fb9b8a5fd_nearend-singletalk_lpb.wav",
+   "mic": "datasets/test_set_icassp2022/nearend-singletalk/5415e1ff-e015-415b-8b42-915fb9b8a5fd_nearend-singletalk_mic.wav"
+  }
+ ]
+}
