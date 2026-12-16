@@ -1,0 +1,577 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "A_white_noise": {
+    "L": 128,
+    "mu": 0.1,
+    "theory_db_per_sample": -0.006451,
+    "measured_db_per_sample_mean_of_4_seeds": -0.006592,
+    "measured_over_theory": 1.022,
+    "measured_over_theory_at_mu_0.5": 1.12,
+    "fixed_floor_db": {
+      "F15": -41.2968,
+      "F23": -83.9139
+    }
+  },
+  "scenario": {
+    "fs_hz": 16000,
+    "taps": 512,
+    "duration_s": 16.745,
+    "double_talk_s": [
+      6.0,
+      14.1109
+    ],
+    "far_end_dbfs": -26.0,
+    "near_end_dbfs_in_double_talk": -26.0,
+    "echo_dbfs": -39.0137,
+    "noise_dbfs": -74.0159,
+    "path_gain_db": -10.0,
+    "erl_for_this_speech_db": 13.0137,
+    "near_end_to_echo_db_in_double_talk": 13.1881
+  },
+  "unprocessed_microphone_in_double_talk": {
+    "near_end_sdr_db": 13.1867,
+    "pesq_wb": 1.5157,
+    "stoi": 0.911
+  },
+  "B_detectors_float": {
+    "no_detector": {
+      "single_talk": {
+        "erle_db": 34.7682,
+        "echo_reduction_db": 38.1914,
+        "misalignment_db_before_dt": -15.9981,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": 25.6856,
+        "echo_reduction_db": -12.6005,
+        "near_end_sdr_db": 0.5873,
+        "frozen_pct": 0.0,
+        "pesq_wb": 1.1376,
+        "stoi": 0.73
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 10.8603,
+        "misalignment_db_final": -17.4364
+      }
+    },
+    "geigel": {
+      "single_talk": {
+        "erle_db": 34.2311,
+        "echo_reduction_db": 37.1203,
+        "misalignment_db_before_dt": -14.1003,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": -2.8169,
+        "echo_reduction_db": -7.1795,
+        "near_end_sdr_db": 6.0086,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 1.228,
+        "stoi": 0.905
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 20.8238,
+        "misalignment_db_final": -18.3982
+      }
+    },
+    "residual_echo": {
+      "single_talk": {
+        "erle_db": 35.2309,
+        "echo_reduction_db": 39.2786,
+        "misalignment_db_before_dt": -15.952,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": -1.5049,
+        "echo_reduction_db": -2.0621,
+        "near_end_sdr_db": 11.1241,
+        "frozen_pct": 0.0,
+        "pesq_wb": 1.8084,
+        "stoi": 0.944
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 31.8487,
+        "misalignment_db_final": -18.5134
+      }
+    },
+    "kalman": {
+      "single_talk": {
+        "erle_db": 30.2265,
+        "echo_reduction_db": 31.125,
+        "misalignment_db_before_dt": -13.1493,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": -10.9844,
+        "echo_reduction_db": 21.5508,
+        "near_end_sdr_db": 34.5432,
+        "frozen_pct": 0.0,
+        "pesq_wb": 3.9498,
+        "stoi": 0.997
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 19.3008,
+        "misalignment_db_final": -16.1834
+      }
+    },
+    "kalman_res": {
+      "single_talk": {
+        "erle_db": 35.5983,
+        "echo_reduction_db": 38.5747,
+        "misalignment_db_before_dt": -13.1493,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": -10.9844,
+        "echo_reduction_db": 23.8218,
+        "near_end_sdr_db": 34.8656,
+        "frozen_pct": 0.0,
+        "pesq_wb": 4.0855,
+        "stoi": 0.996
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 19.9688,
+        "misalignment_db_final": -16.1834
+      }
+    },
+    "ideal_detector": {
+      "single_talk": {
+        "erle_db": 34.7682,
+        "echo_reduction_db": 38.1914,
+        "misalignment_db_before_dt": -15.9981,
+        "frozen_pct": 0.0
+      },
+      "double_talk": {
+        "worst_misalignment_db": -15.9982,
+        "echo_reduction_db": 30.2287,
+        "near_end_sdr_db": 42.1371,
+        "frozen_pct": 100.0,
+        "pesq_wb": 4.2024,
+        "stoi": 0.998
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 33.2318,
+        "misalignment_db_final": -18.4486
+      }
+    }
+  },
+  "B2_holdout": {
+    "scenario": {
+      "far_clip": "198-209-0000.wav",
+      "near_clip": "5703-47212-0000.wav",
+      "echo_path_seed": 2,
+      "duration_s": 13.9101,
+      "double_talk_s": [
+        5.0,
+        10.0
+      ],
+      "near_end_to_echo_db_in_double_talk": 12.9207
+    },
+    "unprocessed_microphone_in_double_talk": {
+      "near_end_sdr_db": 12.9193,
+      "pesq_wb": 1.3529,
+      "stoi": 0.853
+    },
+    "runs": {
+      "no_detector": {
+        "single_talk": {
+          "erle_db": 33.2026,
+          "echo_reduction_db": 37.6414,
+          "misalignment_db_before_dt": -11.6811,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": 23.8535,
+          "echo_reduction_db": -13.4232,
+          "near_end_sdr_db": -0.5025,
+          "frozen_pct": 0.0,
+          "pesq_wb": 1.0469,
+          "stoi": 0.723
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 26.3293,
+          "misalignment_db_final": -12.3132
+        }
+      },
+      "geigel": {
+        "single_talk": {
+          "erle_db": 33.2026,
+          "echo_reduction_db": 37.6414,
+          "misalignment_db_before_dt": -11.6811,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": -1.5661,
+          "echo_reduction_db": -5.7731,
+          "near_end_sdr_db": 7.1474,
+          "frozen_pct": 70.6075,
+          "pesq_wb": 1.5457,
+          "stoi": 0.918
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 35.0362,
+          "misalignment_db_final": -12.0636
+        }
+      },
+      "residual_echo": {
+        "single_talk": {
+          "erle_db": 33.1185,
+          "echo_reduction_db": 37.4139,
+          "misalignment_db_before_dt": -11.4655,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": 0.4387,
+          "echo_reduction_db": -1.4698,
+          "near_end_sdr_db": 11.4503,
+          "frozen_pct": 0.0,
+          "pesq_wb": 1.8784,
+          "stoi": 0.932
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 34.5544,
+          "misalignment_db_final": -11.9985
+        }
+      },
+      "kalman": {
+        "single_talk": {
+          "erle_db": 30.0824,
+          "echo_reduction_db": 31.6935,
+          "misalignment_db_before_dt": -12.6945,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": -11.2117,
+          "echo_reduction_db": 22.4673,
+          "near_end_sdr_db": 35.1916,
+          "frozen_pct": 0.0,
+          "pesq_wb": 3.475,
+          "stoi": 0.993
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 33.3412,
+          "misalignment_db_final": -12.6916
+        }
+      },
+      "kalman_res": {
+        "single_talk": {
+          "erle_db": 35.9353,
+          "echo_reduction_db": 42.2673,
+          "misalignment_db_before_dt": -12.6945,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": -11.2117,
+          "echo_reduction_db": 25.8544,
+          "near_end_sdr_db": 35.1091,
+          "frozen_pct": 0.0,
+          "pesq_wb": 3.8979,
+          "stoi": 0.995
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 43.8382,
+          "misalignment_db_final": -12.6916
+        }
+      },
+      "ideal_detector": {
+        "single_talk": {
+          "erle_db": 33.2026,
+          "echo_reduction_db": 37.6414,
+          "misalignment_db_before_dt": -11.6811,
+          "frozen_pct": 0.0
+        },
+        "double_talk": {
+          "worst_misalignment_db": -11.6811,
+          "echo_reduction_db": 28.6022,
+          "near_end_sdr_db": 40.7589,
+          "frozen_pct": 100.0,
+          "pesq_wb": 3.8316,
+          "stoi": 0.998
+        },
+        "after_double_talk": {
+          "echo_reduction_db_last_2s": 35.1016,
+          "misalignment_db_final": -11.9755
+        }
+      }
+    }
+  },
+  "C_step_size_geigel": {
+    "0.05": {
+      "single_talk": {
+        "erle_db": 19.0511,
+        "echo_reduction_db": 19.1043,
+        "misalignment_db_before_dt": -3.7228,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": -3.412,
+        "echo_reduction_db": 3.5567,
+        "near_end_sdr_db": 16.7419,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 2.0308,
+        "stoi": 0.96
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 15.4995,
+        "misalignment_db_final": -10.0338
+      }
+    },
+    "0.1": {
+      "single_talk": {
+        "erle_db": 25.9492,
+        "echo_reduction_db": 26.2527,
+        "misalignment_db_before_dt": -5.3241,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": -4.1826,
+        "echo_reduction_db": -0.3264,
+        "near_end_sdr_db": 12.8607,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 1.7161,
+        "stoi": 0.946
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 20.2407,
+        "misalignment_db_final": -14.3077
+      }
+    },
+    "0.25": {
+      "single_talk": {
+        "erle_db": 33.01,
+        "echo_reduction_db": 34.991,
+        "misalignment_db_before_dt": -9.2683,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": -4.1553,
+        "echo_reduction_db": -4.7071,
+        "near_end_sdr_db": 8.4808,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 1.3675,
+        "stoi": 0.923
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 21.9584,
+        "misalignment_db_final": -17.7585
+      }
+    },
+    "0.5": {
+      "single_talk": {
+        "erle_db": 34.2311,
+        "echo_reduction_db": 37.1203,
+        "misalignment_db_before_dt": -14.1003,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": -2.8169,
+        "echo_reduction_db": -7.1795,
+        "near_end_sdr_db": 6.0086,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 1.228,
+        "stoi": 0.905
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 20.8238,
+        "misalignment_db_final": -18.3982
+      }
+    },
+    "1.0": {
+      "single_talk": {
+        "erle_db": 32.9884,
+        "echo_reduction_db": 34.932,
+        "misalignment_db_before_dt": -17.1883,
+        "frozen_pct": 27.801
+      },
+      "double_talk": {
+        "worst_misalignment_db": 0.4475,
+        "echo_reduction_db": -9.1246,
+        "near_end_sdr_db": 4.0635,
+        "frozen_pct": 82.7332,
+        "pesq_wb": 1.1584,
+        "stoi": 0.884
+      },
+      "after_double_talk": {
+        "echo_reduction_db_last_2s": 20.9457,
+        "misalignment_db_final": -18.5106
+      }
+    }
+  },
+  "D_word_length": {
+    "15": {
+      "coefficient_bits": 16,
+      "single_talk_erle_db": 26.3633,
+      "single_talk_echo_reduction_db": 26.7302,
+      "erle_loss_vs_float_db": 7.8678,
+      "output_sqnr_vs_float_db": 37.9379,
+      "misalignment_db_final": -17.7625,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 29,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 40
+    },
+    "16": {
+      "coefficient_bits": 17,
+      "single_talk_erle_db": 32.339,
+      "single_talk_echo_reduction_db": 33.9989,
+      "erle_loss_vs_float_db": 1.8922,
+      "output_sqnr_vs_float_db": 45.6602,
+      "misalignment_db_final": -18.3499,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 30,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 41
+    },
+    "17": {
+      "coefficient_bits": 18,
+      "single_talk_erle_db": 33.8497,
+      "single_talk_echo_reduction_db": 36.4242,
+      "erle_loss_vs_float_db": 0.3814,
+      "output_sqnr_vs_float_db": 52.0548,
+      "misalignment_db_final": -18.4919,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 31,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 42
+    },
+    "18": {
+      "coefficient_bits": 19,
+      "single_talk_erle_db": 34.0906,
+      "single_talk_echo_reduction_db": 36.852,
+      "erle_loss_vs_float_db": 0.1406,
+      "output_sqnr_vs_float_db": 58.0418,
+      "misalignment_db_final": -18.4042,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 32,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 43
+    },
+    "19": {
+      "coefficient_bits": 20,
+      "single_talk_erle_db": 34.1136,
+      "single_talk_echo_reduction_db": 36.9023,
+      "erle_loss_vs_float_db": 0.1176,
+      "output_sqnr_vs_float_db": 63.5891,
+      "misalignment_db_final": -18.4507,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 33,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 44
+    },
+    "20": {
+      "coefficient_bits": 21,
+      "single_talk_erle_db": 34.1663,
+      "single_talk_echo_reduction_db": 36.9945,
+      "erle_loss_vs_float_db": 0.0649,
+      "output_sqnr_vs_float_db": 66.9193,
+      "misalignment_db_final": -18.3979,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 34,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 45
+    },
+    "21": {
+      "coefficient_bits": 22,
+      "single_talk_erle_db": 34.1884,
+      "single_talk_echo_reduction_db": 37.0377,
+      "erle_loss_vs_float_db": 0.0428,
+      "output_sqnr_vs_float_db": 68.6314,
+      "misalignment_db_final": -18.3891,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 35,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 46
+    },
+    "23": {
+      "coefficient_bits": 24,
+      "single_talk_erle_db": 34.1739,
+      "single_talk_echo_reduction_db": 37.0156,
+      "erle_loss_vs_float_db": 0.0573,
+      "output_sqnr_vs_float_db": 69.6991,
+      "misalignment_db_final": -18.4012,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 37,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 48
+    },
+    "27": {
+      "coefficient_bits": 28,
+      "single_talk_erle_db": 34.1776,
+      "single_talk_echo_reduction_db": 37.0202,
+      "erle_loss_vs_float_db": 0.0535,
+      "output_sqnr_vs_float_db": 70.178,
+      "misalignment_db_final": -18.3971,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 41,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 52
+    },
+    "31": {
+      "coefficient_bits": 32,
+      "single_talk_erle_db": 34.1926,
+      "single_talk_echo_reduction_db": 37.0464,
+      "erle_loss_vs_float_db": 0.0386,
+      "output_sqnr_vs_float_db": 70.0203,
+      "misalignment_db_final": -18.3963,
+      "same_detector_decisions_as_float": true,
+      "peak_bits": {
+        "acc": 45,
+        "g": 29,
+        "update": 40
+      },
+      "accumulator_worst_case_bits": 56
+    }
+  },
+  "E_divider": {
+    "coefficient_bits": 19,
+    "exact": {
+      "single_talk_erle_db": 34.0906,
+      "misalignment_db_before_dt": -14.0966,
+      "double_talk_echo_reduction_db": -7.1792,
+      "misalignment_db_final": -18.4042
+    },
+    "recip": {
+      "single_talk_erle_db": 34.1345,
+      "misalignment_db_before_dt": -14.0987,
+      "double_talk_echo_reduction_db": -7.1796,
+      "misalignment_db_final": -18.3854
+    },
+    "shift": {
+      "single_talk_erle_db": 33.9124,
+      "misalignment_db_before_dt": -11.6282,
+      "double_talk_echo_reduction_db": -5.8796,
+      "misalignment_db_final": -18.2467
+    }
+  }
+}
