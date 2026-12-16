@@ -1,0 +1,28 @@
+{
+ "clip": "farend-singletalk_00113069-3e44-460a-be8d-9c252979a801",
+ "seconds": 24.0,
+ "block_samples": 128,
+ "latency_ms": {
+  "block": 8.0,
+  "overlap_add": 8.0
+ },
+ "fft_calls_per_second": {
+  "irfft_256": 1303.9583333333333,
+  "irfft_16384": 3.75,
+  "rfft_256": 1778.125,
+  "rfft_16384": 7.5
+ },
+ "fft_mflops": 22.23146666666667,
+ "of_which_delay_estimator_mflops": 6.4512,
+ "elementwise_mflops": 2.80225,
+ "total_mflops": 25.03371666666667,
+ "state_memory_kib_float32": 217.40234375,
+ "of_which_delay_buffers_kib": 190.0859375,
+ "canceller_and_suppressor_kib": 27.31640625,
+ "compare": {
+  "time_domain_nlms_512_mmac_per_s": 16.384,
+  "full_covariance_kalman_512_mmac_per_s": 6291.456
+ },
+ "python_realtime_factor_float32": 0.03446876983336248,
+ "notes": "Delay estimation runs every 0.25 s; after lock it can run every 1 s (a quarter of its cost)."
+}
