@@ -11,6 +11,7 @@ from aec import metrics as M
 from aec import nlms_float, to_q15
 from aec import signals as S
 from aec.fdkf import fdkf
+from aec.kalman_full import kalman_full
 from aec.res import apply_gains, res_gains
 
 FS = S.FS
@@ -28,6 +29,7 @@ def _run_all(sc):
         "residual_echo": nlms_float(xf, df, step_control="residual_echo", **kw),
         "ideal": nlms_float(xf, df, freeze_mask=oracle, **kw),
         "kalman": fdkf(xf, df, h_true=sc["h"]),
+        "kalman_full": kalman_full(xf, df, h_true=sc["h"]),
     }
 
 
@@ -114,3 +116,24 @@ def test_kalman_with_suppression_handles_double_talk(which, request):
     assert M.power_ratio_db(sc["echo"][dt], left[dt]) > er_kalman + 1     # suppression adds on top
     assert M.power_ratio_db(sc["echo"][st], left[st]) > 35                # single-talk, with suppression
     assert M.sqnr_db(sc["near"][dt], near_out[dt]) > 30                   # near-end barely touched
+
+
+@pytest.mark.parametrize("which", ["runs", "runs_b"])
+def test_full_covariance_kalman_cancels_far_deeper(which, request):
+    # Same claims on scenario A (settings chosen there) and on hold-out B.
+    sc, _, r = request.getfixturevalue(which)
+    a, b = sc["seg"]["double"]
+    dt, st = slice(a, b), slice(a - 2 * FS, a)
+    k = r["kalman_full"]
+    er = _echo_reduction(sc, k, dt)
+    assert er > 45                                                   # measured: about 56 dB (A), 53 dB (B)
+    assert er - _echo_reduction(sc, r["ideal"], dt) > 15             # far beyond NLMS with a perfect detector
+    assert er - _echo_reduction(sc, r["kalman"], dt) > 20            # and beyond the diagonal Kalman filter
+    assert _echo_reduction(sc, k, st) > 45
+    # double-talk does not move the coefficients
+    before = k["mis_db"][k["mis_n"] < a][-1]
+    assert before < -15
+    assert _worst_mis_in_double_talk(sc, k) < before + 0.5
+    # the shadow filter must not mistake double-talk for a path change
+    assert k["resets"] == []
+    assert k["max_run"] < 800                                        # a restart needs 1600
