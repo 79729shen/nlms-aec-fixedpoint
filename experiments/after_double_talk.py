@@ -2,13 +2,14 @@
 
 Prints, for scenario A:
   1. echo reduction in 250 ms windows (echo power / echo left), for NLMS + Geigel,
-     Kalman + residual echo suppression and NLMS + ideal detector;
+     Kalman + residual echo suppression, the full-covariance Kalman filter and
+     NLMS + ideal detector;
   2. the Kalman filter's coefficient error per frequency band, just before
      double-talk, at its end and at 15.5 s;
   3. how the far-end speech and the echo left by the Kalman filter are spread
      over the same bands in the 15.5-15.75 s window.
 
-Usage: python -m experiments.after_double_talk   (a few seconds)
+Usage: python -m experiments.after_double_talk   (about half a minute)
 """
 
 from __future__ import annotations
@@ -18,8 +19,10 @@ import numpy as np
 from aec import nlms_float, to_q15
 from aec import signals as S
 from aec.fdkf import fdkf
+from aec.kalman_full import kalman_full
 from aec.res import apply_gains, res_gains
-from experiments.run_all import FDKF_A, FDKF_SMOOTH, FS, HANGOVER, L, MU, RES_GAMMA, RES_GMIN, T_GEIGEL
+from experiments.run_all import (FDKF_A, FDKF_SMOOTH, FS, HANGOVER, KF, L, MU, RES_GAMMA, RES_GMIN,
+                                 T_GEIGEL)
 
 BANDS = [(0, 250), (250, 500), (500, 1000), (1000, 2000), (2000, 4000), (4000, 8000)]
 WIN = FS // 4                     # 250 ms
@@ -64,6 +67,7 @@ def main():
     left = {
         "NLMS + Geigel": echo - geigel["y"],
         "Kalman + RES": apply_gains(echo - k["y"], G, k["block"]),
+        "Kalman (full)": echo - kalman_full(xf, df, L=L, **KF)["y"],
         "NLMS + ideal": echo - ideal["y"],
     }
 

@@ -7,9 +7,10 @@ Experiments
 -----------
 A  White-noise system identification: convergence rate against theory.
 B  Speech double-talk scenario A, float models: NLMS with no detector /
-   Geigel / residual-echo step control / ideal detector, and the
-   frequency-domain Kalman filter without and with residual echo suppression.
-B2 The same six on hold-out scenario B (other talkers, other echo path);
+   Geigel / residual-echo step control / ideal detector, the
+   frequency-domain Kalman filter without and with residual echo suppression,
+   and the full-covariance Kalman filter.
+B2 The same seven on hold-out scenario B (other talkers, other echo path);
    no setting was tuned on B.
 C  Step-size sweep with the Geigel detector.
 D  Coefficient word-length sweep of the fixed-point model, with the peak word
@@ -37,6 +38,7 @@ from aec import metrics as M
 from aec import nlms_fixed, nlms_float, to_q15
 from aec import signals as S
 from aec.fdkf import fdkf
+from aec.kalman_full import kalman_full
 from aec.res import apply_gains, res_gains
 
 try:
@@ -60,10 +62,12 @@ WORD_F = [15, 16, 17, 18, 19, 20, 21, 23, 27, 31]
 MU_SWEEP = [0.05, 0.1, 0.25, 0.5, 1.0]
 
 # colours: fixed order, one per entity (validated categorical slots)
-C_BLUE, C_ORANGE, C_AQUA, C_YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
+C_BLUE, C_ORANGE, C_AQUA, C_YELLOW, C_MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
 FDKF_A = 0.9998           # Kalman state transition; chosen on scenario A (experiments/tune_kalman.py)
 FDKF_SMOOTH = 0.8         # smoothing of the output power in the Kalman filter; chosen with FDKF_A
 RES_GAMMA, RES_GMIN = 1.0, 0.1   # suppressor settings; chosen on scenario A
+# full-covariance Kalman filter; chosen on scenario A (experiments/tune_kalman_full.py)
+KF = {"p0": 1e-4, "q": 1e-14, "floor": 0.1}
 F_DIVIDER = 18            # 19-bit coefficients, the shortest with < 0.5 dB loss
 INK, INK2, GRID = "#191919", "#666666", "#e7e7e7"
 
@@ -199,6 +203,9 @@ def measure(sc, df, run):
     if pesq is not None:
         out["double_talk"]["pesq_wb"] = rnd(pesq(FS, near[dt], e[dt], "wb"))
         out["double_talk"]["stoi"] = round(float(stoi(near[dt], e[dt], FS)), 3)
+    if "resets" in run:                       # full-covariance Kalman: its shadow filter
+        out["shadow_filter"] = {"restarts": len(run["resets"]),
+                                "longest_run_samples": int(run["max_run"])}
     return out
 
 
@@ -225,6 +232,7 @@ def control_runs(xf, df, h, oracle, echo):
         "residual_echo": nlms_float(xf, df, L, mu=MU, step_control="residual_echo", h_true=h),
         "kalman": k,
         "kalman_res": kr,
+        "kalman_full": kalman_full(xf, df, L=L, h_true=h, **KF),
         "ideal_detector": nlms_float(xf, df, L, mu=MU, freeze_mask=oracle, h_true=h),
     }
 
@@ -349,7 +357,8 @@ def main():
     # ---- figure 2: double talk
     labels = {"geigel": ("NLMS + Geigel detector", C_BLUE), "no_detector": ("NLMS, no detector", C_ORANGE),
               "ideal_detector": ("NLMS + ideal detector (bound for NLMS)", C_AQUA),
-              "kalman_res": ("Kalman filter + residual echo suppression", C_YELLOW)}
+              "kalman_res": ("Kalman filter (frequency domain) + suppression", C_YELLOW),
+              "kalman_full": ("Kalman filter, full covariance", C_MAGENTA)}
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 6.4), dpi=200, sharex=True)
     for ax in axes:
         ax.axvspan(a / FS, b / FS, color="#f1f1f1", zorder=0)
@@ -366,7 +375,6 @@ def main():
     style(axes[1], "Time (s)", "Echo reduction (dB)")
     axes[0].set_title("Far-end speech only → double-talk (shaded) → far-end speech only",
                       color=INK, fontsize=11, loc="left")
-    axes[1].text((a + b) / 2 / FS, 47, "double-talk", color=INK2, fontsize=9, ha="center", va="center")
     axes[0].legend(frameon=False, fontsize=8.5, labelcolor=INK2, loc="lower left", ncol=2,
                    bbox_to_anchor=(0, 1.08), borderaxespad=0)
     axes[1].set_xlim(0, N / FS)
@@ -375,14 +383,15 @@ def main():
     plt.close(fig)
 
     # ---- figure 4: double-talk summary on both scenarios
-    order = [("geigel", "NLMS\n+ Geigel"), ("residual_echo", "NLMS\n+ residual\necho step"),
-             ("kalman", "Kalman"), ("kalman_res", "Kalman\n+ RES"),
+    order = [("geigel", "NLMS\n+ Geigel"), ("residual_echo", "NLMS +\nresidual\necho step"),
+             ("kalman", "Kalman\n(freq.)"), ("kalman_res", "Kalman\n(freq.)\n+ RES"),
+             ("kalman_full", "Kalman\n(full)"),
              ("ideal_detector", "NLMS\n+ ideal\ndetector")]
     xs = np.arange(len(order))
     wbar = 0.36
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), dpi=200)
-    for i, (key, title, top) in enumerate((("echo_reduction_db", "Echo reduction in double-talk (dB)", 35),
-                                            ("pesq_wb", "Near-end PESQ in double-talk", 4.6))):
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.6), dpi=200)
+    for i, (key, title, top) in enumerate((("echo_reduction_db", "Echo reduction in double-talk (dB)", 60),
+                                            ("pesq_wb", "Near-end PESQ in double-talk", 5.4))):
         ax = axes[i]
         va = [res["B_detectors_float"][k]["double_talk"].get(key) for k, _ in order]
         vb = [res["B2_holdout"]["runs"][k]["double_talk"].get(key) for k, _ in order]
@@ -395,7 +404,9 @@ def main():
             ua = res["unprocessed_microphone_in_double_talk"]["pesq_wb"]
             ax.axhline(ua, color=INK2, linewidth=1.2, linestyle=(0, (4, 3)),
                        label="Unprocessed microphone (A)")
-            ax.legend(frameon=False, fontsize=7.5, labelcolor=INK2, loc="upper left")
+            ax.legend(frameon=False, fontsize=7.5, labelcolor=INK2, loc="upper left", ncol=3,
+                      columnspacing=1.0, handlelength=1.6)
+            ax.set_yticks([0, 1, 2, 3, 4])
         ax.axhline(0, color=INK2, linewidth=0.8)
         ax.set_xticks(xs)
         ax.set_xticklabels([t for _, t in order], fontsize=7.5)
@@ -447,6 +458,8 @@ def main():
     write_wav("13_echo_left_geigel.wav", sc["echo"] - runs["geigel"]["y"])
     write_wav("14_echo_left_kalman_res.wav", runs["kalman_res"]["res_echo"])
     write_wav("15_echo_left_ideal_detector.wav", sc["echo"] - runs["ideal_detector"]["y"])
+    write_wav("16_out_kalman_full.wav", runs["kalman_full"]["e"])
+    write_wav("17_echo_left_kalman_full.wav", sc["echo"] - runs["kalman_full"]["y"])
 
     (RES / "results.json").write_text(json.dumps(rounded(res), indent=2, ensure_ascii=False) + "\n")
     (RES / "summary.md").write_text(summary_md(res))
