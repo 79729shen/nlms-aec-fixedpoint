@@ -2,3 +2,6 @@ numpy>=1.24
 scipy>=1.10
 matplotlib>=3.7
 pytest>=7
+# real-device evaluation only (experiments/real_device.py):
+#   onnxruntime and librosa for AECMOS; livekit for the WebRTC AEC3 reference (optional)
+# pip install onnxruntime librosa livekit

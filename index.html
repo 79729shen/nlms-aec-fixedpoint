@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>回音消除驗證</title>
-<meta name="description" content="回音消除的浮點參考模型、位元精確定點模型、頻域 Kalman 濾波器、殘餘回音抑制與完整共變異數 Kalman 濾波器，附處理前後的音檔。">
+<meta name="description" content="回音消除的浮點參考模型、位元精確定點模型、Kalman 濾波器與殘餘回音抑制，以及在 150 段真實裝置錄音上驗證的串流版本，附處理前後的音檔。">
 <style>
 :root{
   --bg:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5c5c5c; --line:#e4e4e4;
@@ -56,20 +56,53 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <body>
 <main>
 
-<h1>回音消除：從演算法到定點驗證</h1>
+<h1>回音消除：從演算法、定點驗證到實機錄音</h1>
 <p class="by">沈龍翔｜小型驗證專案｜2026 年 12 月｜以 AI 程式助理（Claude）協作開發</p>
 
 <p class="lead">通話時，耳機或喇叭播出的對方聲音會被自己的麥克風收進去，再傳回對方，對方就會聽到自己的回音。回音消除用一個會自動學習的濾波器估計這段回音，從麥克風訊號中扣掉。</p>
-<p>這個專案把常見的回音消除演算法（NLMS）從浮點模型做到位元精確的定點模型，用自動化測試確認兩者一致，量出晶片需要的位元數；再找出它在「雙方同時講話」時的弱點，先改用頻域 Kalman 濾波器加殘餘回音抑制來改善；接著找出剩下的瓶頸，用保留完整共變異數的 Kalman 濾波器，把剩下的回音壓到比麥克風雜訊還低。</p>
+<p>這個專案把常見的回音消除演算法（NLMS）從浮點模型做到位元精確的定點模型，用自動化測試確認兩者一致，量出晶片需要的位元數；再在模擬中找出它在「雙方同時講話」時的弱點，改用 Kalman 濾波器改善。最後拿 150 段真實裝置的錄音來測，發現模擬調好的版本直接用會失敗，於是改寫成每 8 ms 處理一次、可以放進產品的串流版本，並量出它需要的運算量與記憶體。</p>
 
 <div class="tiles">
-  <div class="tile"><div class="n">34.2 dB</div><div class="t">只有對方講話時的回音消除量</div></div>
-  <div class="tile"><div class="n">19 位元</div><div class="t">係數至少要這麼長，效果才和浮點幾乎相同</div></div>
-  <div class="tile"><div class="n">86 項</div><div class="t">自動化測試，定點結果逐位元一致</div></div>
-  <div class="tile"><div class="n">1.23 → 4.32</div><div class="t">雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）；回音抑制量 −7.2 → 56.0 dB</div></div>
+  <div class="tile"><div class="n">1.88 → 4.35</div><div class="t">150 段真實裝置錄音，只有對方講話時的回音分數（AECMOS，滿分 5）</div></div>
+  <div class="tile"><div class="n">3.22 ／ 2.57</div><div class="t">雙方同時講話時的近端語音分數：本專案／WebRTC AEC3（預設設定）</div></div>
+  <div class="tile"><div class="n">19 位元</div><div class="t">定點係數至少要這麼長，效果才和浮點幾乎相同；99 項自動化測試</div></div>
+  <div class="tile"><div class="n">1.23 → 4.32</div><div class="t">模擬中雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）；回音抑制量 −7.2 → 56.0 dB</div></div>
 </div>
 
-<h2>先聽聽看</h2>
+<h2>真實裝置：150 段錄音的結果</h2>
+<p>前面的數字都來自模擬：回音路徑是合成的、完全線性，延遲已知。為了確認能不能用在真的產品上，我把頻域 Kalman 濾波器改寫成每 8 ms 處理一次的串流版本，拿 Microsoft AEC Challenge 的真實裝置錄音來測。這批錄音由許多不同的筆電、手機與桌機在真實房間錄製，約一半說話者在移動。我先用其中 50 段決定所有設定，定案之後才跑另外 150 段，結果全部列出，沒有挑選。</p>
+<p>評分用挑戰賽官方的 AECMOS：一個預測聽者評分的模型，1 到 5 分，越高越好。「回音」看回音消得乾不乾淨，「其他劣化」看近端語音有沒有被破壞。對照組是 Chrome 與 WebRTC 內建的回音消除 AEC3，使用預設設定。</p>
+<div class="scroll">
+<table>
+  <tr><th>系統</th><th>只有對方講話：回音</th><th>雙方講話：回音</th><th>雙方講話：其他劣化</th><th>只有近端講話：其他劣化</th></tr>
+  <tr><td>未處理的麥克風</td><td>1.88</td><td>2.33</td><td>4.06</td><td>4.02</td></tr>
+  <tr><td>WebRTC AEC3（預設設定）</td><td>4.27</td><td>4.26</td><td>2.57</td><td>3.24</td></tr>
+  <tr><td>本專案（串流版本）</td><td>4.35</td><td>4.13</td><td>3.22</td><td>4.02</td></tr>
+</table>
+</div>
+<p style="margin-top:12px"><img class="fig" src="results/figures/fig5_real_device.png" alt="150 段真實裝置錄音上，WebRTC AEC3 與本專案的 AECMOS 四項分數" loading="lazy"></p>
+<p class="cap">橘色是 WebRTC AEC3，藍色是本專案，虛線是未處理的麥克風。回音消除兩者相當（只有對方講話時的差異不顯著，雙方講話時 AEC3 略高 0.13）；差別在近端語音：雙方講話時 3.22 對 2.57，只有近端講話時 4.02 對 3.24。錄音依挑戰賽的授權條款使用，沒有放上網，所以這裡沒有音檔。</p>
+
+<h3>模擬調好的版本，直接用會失敗</h3>
+<ul>
+  <li><b>延遲：</b>喇叭到麥克風的延遲從 1 到 765 ms，遠超過濾波器能涵蓋的 32 ms。</li>
+  <li><b>Kalman 卡死：</b>有些裝置開頭錄到的是數位靜音，喇叭卻已經在播，濾波器因此判定「沒有回音，而且很確定」，之後再也不學。抽查的 6 段裡有 4 段只消掉不到 1 dB。</li>
+  <li><b>裝置差很多：</b>麥克風可以比喇叭訊號大 19 dB，也可以小 10 dB；喇叭非線性、殘響和移動讓任何固定的線性濾波器都只能消掉 0.2 到 13.1 dB，剩下的要靠後面的抑制器。</li>
+</ul>
+<h3>改了什麼</h3>
+<ul>
+  <li><b>線上估計延遲：</b>每 0.25 秒用最近 2 秒的訊號估一次，夠可信才啟動；沒有回音時完全不動，輸出就是麥克風訊號。</li>
+  <li><b>濾波器不會卡死：</b>不確定度有下限，下限依麥克風和喇叭的音量比自動決定；旁邊多跑一個便宜的影子濾波器，它表現較好時把係數交給 Kalman。</li>
+  <li><b>處理非線性的殘餘回音：</b>從「剩下的回音和回音估計一起變大變小」的程度，分頻帶估出線性濾波器漏掉多少，再壓掉；但不把背景雜訊一起壓掉，聽起來比較自然。只用線性濾波時回音分數是 3.10，加上抑制後是 4.35。</li>
+</ul>
+<h3>放進產品要看的數字</h3>
+<ul>
+  <li>運算量約每秒 25 百萬次浮點運算（時域 NLMS 512 階約 33，完整共變異數 Kalman 約 6.3 十億次乘加）；記憶體 217 KiB，其中 190 KiB 是容許 1 秒延遲的緩衝；處理延遲 16 ms。</li>
+  <li>改用單精度（float32）後，150 段的分數和雙精度相同，可以放在有浮點單元的音訊 DSP 上。</li>
+  <li>13 項自動化測試鎖住這些行為：延遲估計、沒有回音不啟動、麥克風靜音後恢復、回音路徑改變、雙方講話、float32。</li>
+</ul>
+
+<h2>先聽聽看：模擬情境</h2>
 <div class="hint">
   <p><b>情境：</b>我方（女聲）正在和對方（男聲）通話。對方的聲音從我方喇叭播出，又被我方麥克風收進去，這就是要消掉的「回音」。在我方這一端，它聽起來就只是男聲，不像山谷回音；但如果不消掉，它會傳回對方，對方就會聽到自己慢半拍的聲音。</p>
   <p><b>理想的結果：</b>男聲（回音）全部消失；第 6 到 14 秒的女聲是我方在講話，要完整留下來傳給對方。</p>
@@ -135,7 +168,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   </div>
 </div>
 
-<h2>雙方同時講話時的結果</h2>
+<h2>模擬：雙方同時講話時的結果</h2>
 <p>以下是第 6 到 14.1 秒（雙方同時講話）的數字。回音抑制量是原本的回音比剩下的回音大多少，越大越好；PESQ 與 STOI 是輸出的女聲和原音相比的品質與清晰度。</p>
 <div class="scroll">
 <table>
@@ -183,19 +216,18 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <div class="limits">
 <h2>限制</h2>
 <ul>
-  <li>回音路徑是合成的，沒有實機錄音，也沒有喇叭非線性；回音路徑改變只測了一種情況。</li>
-  <li>兩種 Kalman 濾波器與殘餘回音抑制只做在浮點模型；定點模型只涵蓋時域 NLMS。</li>
-  <li>完整共變異數 Kalman 的運算量約為 NLMS 的 400 倍，數字又是在對它最有利的模擬條件下量的，不能當成產品能達到的水準。</li>
-  <li>殘餘回音抑制很簡單，沒有處理喇叭非線性，也沒有和產品級作法比較。</li>
+  <li>串流版本只做到浮點（float32 已驗證），沒有定點化，也沒有在 DSP 或晶片上執行；運算量是估算。</li>
+  <li>實機錄音來自 AEC Challenge，不是自己的產品；分數是 AECMOS 模型的預測，沒有真人聽測。WebRTC AEC3 只用預設設定，不代表產品上調整過的 AEC3。</li>
+  <li>模擬的部分（可以聽的音檔）回音路徑是合成的、線性且固定；完整共變異數 Kalman 的運算量約為 NLMS 的 400 倍，只當作上限參考，沒有在實機錄音上測。</li>
   <li>定點模型是 Python 整數模型，用來驗證算術與字長，不是 DSP 韌體。</li>
 </ul>
 </div>
 
 <h2>程式與完整說明</h2>
-<p>程式、86 項測試、所有數據與音檔：<a href="https://github.com/79729shen/nlms-aec-fixedpoint">github.com/79729shen/nlms-aec-fixedpoint</a>。說明文件（README）有完整的設定、驗證方法與各項結果。</p>
+<p>程式、99 項測試、所有數據與音檔：<a href="https://github.com/79729shen/nlms-aec-fixedpoint">github.com/79729shen/nlms-aec-fixedpoint</a>。說明文件（README）有完整的設定、驗證方法與各項結果。</p>
 
 <footer>
-語音素材取自 LibriSpeech（CC BY 4.0）與 LJ Speech（公有領域），標示見 data/ATTRIBUTION.md。程式碼以 MIT 授權釋出。本專案以 AI 程式助理（Claude）協作開發。
+語音素材取自 LibriSpeech（CC BY 4.0）與 LJ Speech（公有領域），標示見 data/ATTRIBUTION.md。實機錄音與 AECMOS 模型來自 Microsoft AEC Challenge，錄音不在本網站與 repo 中。程式碼以 MIT 授權釋出。本專案以 AI 程式助理（Claude）協作開發。
 </footer>
 
 </main>
