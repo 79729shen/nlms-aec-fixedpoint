@@ -48,6 +48,15 @@ th{ color:var(--ink2); font-weight:500; }
 img.fig{ width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); }
 .cap{ color:var(--ink2); font-size:.88rem; margin:6px 0 0; }
 .limits{ background:var(--warn-soft); border-radius:10px; padding:14px 16px; }
+table.wrap{ min-width:640px; }
+table.wrap th, table.wrap td{ white-space:normal; text-align:left; vertical-align:top; }
+.cmp{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:14px 0 6px; }
+@media (min-width:640px){ .cmp{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.card{ border-radius:10px; padding:12px 14px 4px; }
+.card h3{ margin-top:0; }
+.card li{ font-size:.93rem; }
+.card.ok{ background:var(--accent-soft); }
+.card.no{ background:var(--warn-soft); }
 .limits h2{ margin-top:0; border-left-color:var(--warn); }
 a{ color:var(--accent); }
 footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px solid var(--line); padding-top:14px; }
@@ -99,10 +108,62 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 </ul>
 <h3>放進產品要看的數字</h3>
 <ul>
-  <li>運算量約每秒 25 百萬次浮點運算（時域 NLMS 512 階約 33，完整共變異數 Kalman 約 6.3 十億次乘加）；記憶體 217 KiB，其中 190 KiB 是容許 1 秒延遲的緩衝；處理延遲 16 ms。</li>
+  <li>運算量約每秒 2,500 萬次浮點運算（時域 NLMS 512 階約 3,300 萬次，完整共變異數 Kalman 約 63 億次乘加）；記憶體 217 KiB，其中 190 KiB 是容許 1 秒延遲的緩衝；處理延遲 16 ms。</li>
   <li>改用單精度（float32）後，150 段的分數和雙精度相同，可以放在有浮點單元的音訊 DSP 上。</li>
   <li>13 項自動化測試鎖住這些行為：延遲估計、沒有回音不啟動、麥克風靜音後恢復、回音路徑改變、雙方講話、float32。</li>
 </ul>
+
+<h2>現實中做得到與做不到</h2>
+<p>同樣的方法放到真實錄音上，有些照樣成立，有些完全不成立。下面每一項都對應到量測或自動化測試的結果。「做得到」指的是已經在真實錄音上驗證過，往量產走的下一步是移植到晶片。</p>
+
+<h3>同一件事：模擬與真實錄音</h3>
+<div class="scroll">
+<table class="wrap">
+  <tr><th>項目</th><th>模擬</th><th>真實錄音</th><th>結論</th></tr>
+  <tr><td>延遲</td><td>已知且固定（2 ms）</td><td>每段不同：中位數 67 ms、最長 764 ms，錄音中途會變，2 段是負的</td><td>必須在通話中線上估計（已做到）</td></tr>
+  <tr><td>最好的固定線性濾波器能消多少</td><td>60.4 dB（情境 A，雙方講話時）</td><td>0.2 到 13.1 dB（抽查 6 段，只有對方講話時）</td><td>喇叭失真、殘響、移動讓線性濾波器有上限，剩下的要靠抑制器</td></tr>
+  <tr><td>NLMS（512 階、μ&nbsp;=&nbsp;0.5）</td><td>只有對方講話時 34.2 dB</td><td>0.7 到 16.3 dB（同樣 6 段）</td><td>模擬的回音消除量，不能直接當成實機的預期</td></tr>
+  <tr><td>頻域 Kalman，用模擬調好的設定</td><td>雙方講話時 28.7 dB、PESQ 4.07</td><td>6 段中 4 段只消掉不到 1 dB（濾波器卡死）</td><td>不改不能用；改成串流版本後才能用</td></tr>
+  <tr><td>完整共變異數 Kalman</td><td>雙方講話時 56.0 dB、PESQ 4.32</td><td>沒有測；運算量約為串流版本的 500 倍</td><td>只當上限參考，不能量產</td></tr>
+  <tr><td>Geigel 雙講偵測器</td><td>雙方講話時殘餘回音反而變大（−7.2 dB）</td><td>沒有放進實機版本</td><td>改由 Kalman 自動放慢學習</td></tr>
+</table>
+</div>
+<p class="cap">手機上表格可以左右滑動。</p>
+
+<div class="cmp">
+<div class="card ok">
+<h3>現實中做得到，可以往量產走</h3>
+<ul>
+  <li><b>線上估計延遲：</b>有回音的 120 段測試錄音中 117 段鎖定，中位數在第 1.5 秒；和逐段量出的延遲相比，153 段中 151 段相差 4 ms 以內；沒有回音的 30 段全部不啟動，輸出就是麥克風訊號。</li>
+  <li><b>不會卡死、不挑裝置：</b>麥克風靜音 1 秒後能恢復；回音路徑改變後 1 秒內回到 30 dB 以上；麥克風比喇叭大 10 或 20 dB 都能消掉 15 dB 以上（自動化測試）。</li>
+  <li><b>回音與近端語音：</b>150 段錄音中，只有對方講話時回音分數 1.88 → 4.35；雙方講話時近端語音 3.22（WebRTC AEC3 預設設定是 2.57）。</li>
+  <li><b>運算量與記憶體：</b>約每秒 2,500 萬次浮點運算、217 KiB、處理延遲 16 ms；每 8 ms 處理一次，記憶體固定，不用未來的訊號。</li>
+  <li><b>單精度浮點：</b>改用 float32，150 段的分數和 float64 相同。</li>
+  <li><b>定點化與驗證方法：</b>NLMS 已有位元精確的定點模型（係數 19 位元、累加器 32 位元、查表求倒數），和獨立參考實作逐位元一致；99 項自動化測試，設定只用另外 50 段錄音選定。</li>
+</ul>
+</div>
+<div class="card no">
+<h3>現實中做不到，或量產前還沒做</h3>
+<ul>
+  <li><b>模擬的 56 dB：</b>實機上最好的固定線性濾波器只有 0.2 到 13.1 dB，做不到；完整共變異數 Kalman 的運算量也太大。</li>
+  <li><b>參考訊號比麥克風晚（延遲為負）：</b>150 段中有 2 段，串流版本不處理，要在系統端修正參考訊號的擷取時間。</li>
+  <li><b>串流版本定點化：</b>還沒做；沒有浮點單元的晶片要改用區塊浮點，再逐位元比對。</li>
+  <li><b>在 DSP 上執行：</b>還沒做；運算量是用 FFT 次數估算的。</li>
+  <li><b>自家產品錄音與真人聽測：</b>還沒做；錄音來自挑戰賽，分數是 AECMOS 模型預測。</li>
+  <li><b>和 AEC3 的比較：</b>AEC3 只用預設設定，不代表產品上調整過的 AEC3。</li>
+  <li><b>沒有測試：</b>立體聲、48 kHz 全頻帶、超過 1 秒的延遲、嘯叫，以及和雜訊抑制、自動增益控制串在一起的情況。</li>
+</ul>
+</div>
+</div>
+
+<h3>從這裡到量產，還要做的事（依順序）</h3>
+<ol>
+  <li>在目標產品（耳機、喇叭）上錄音，並做真人聽測。</li>
+  <li>移植到 DSP，量實際的運算週期與記憶體；延遲短又固定的產品，可以把 190 KiB 的延遲緩衝縮小。</li>
+  <li>定點化或改用區塊浮點，用同一套逐位元比對驗證。</li>
+  <li>在系統端確保參考訊號不會比麥克風晚到。</li>
+  <li>和雜訊抑制、自動增益控制整合後，用同樣的 150 段與自家錄音再測一次。</li>
+</ol>
 
 <h2>先聽聽看：模擬情境</h2>
 <div class="hint">
