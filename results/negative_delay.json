@@ -1,0 +1,36 @@
+[
+ {
+  "name": "doubletalk_46a89f3a-1b40-4fb2-90fa-f1e7bd8afe3c",
+  "scenario": "doubletalk",
+  "split": "test",
+  "measured_delay_ms": -21.1875,
+  "now": {
+   "locked": false,
+   "echo_mos": 1.7397867441177368,
+   "other_mos": 4.0732831954956055
+  },
+  "mic_delayed": {
+   "mic_delay_ms": 50,
+   "locked": true,
+   "echo_mos": 3.8919291496276855,
+   "other_mos": 2.2421791553497314
+  }
+ },
+ {
+  "name": "doubletalk_48a23cd6-d673-45d6-bb68-dc5c6dd9d794",
+  "scenario": "doubletalk",
+  "split": "test",
+  "measured_delay_ms": -41.9375,
+  "now": {
+   "locked": false,
+   "echo_mos": 2.2709836959838867,
+   "other_mos": 4.0889058113098145
+  },
+  "mic_delayed": {
+   "mic_delay_ms": 50,
+   "locked": true,
+   "echo_mos": 4.595902442932129,
+   "other_mos": 4.38247013092041
+  }
+ }
+]
