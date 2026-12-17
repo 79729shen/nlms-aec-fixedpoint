@@ -375,6 +375,8 @@ def main():
     style(axes[1], "Time (s)", "Echo reduction (dB)")
     axes[0].set_title("Far-end speech only → double-talk (shaded) → far-end speech only",
                       color=INK, fontsize=11, loc="left")
+    axes[1].set_title("Echo reduction per 0.25 s window; gaps = pauses in far-end speech (no echo to measure)",
+                      color=INK2, fontsize=8.5, loc="left")
     axes[0].legend(frameon=False, fontsize=8.5, labelcolor=INK2, loc="lower left", ncol=2,
                    bbox_to_anchor=(0, 1.08), borderaxespad=0)
     axes[1].set_xlim(0, N / FS)
@@ -391,7 +393,7 @@ def main():
     wbar = 0.36
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.6), dpi=200)
     for i, (key, title, top) in enumerate((("echo_reduction_db", "Echo reduction in double-talk (dB)", 60),
-                                            ("pesq_wb", "Near-end PESQ in double-talk", 5.4))):
+                                            ("pesq_wb", "Near-end PESQ score in double-talk (wideband, max ≈ 4.6)", 5.4))):
         ax = axes[i]
         va = [res["B_detectors_float"][k]["double_talk"].get(key) for k, _ in order]
         vb = [res["B2_holdout"]["runs"][k]["double_talk"].get(key) for k, _ in order]

@@ -162,6 +162,7 @@ def figure(summary):
     for side in ("left", "bottom"):
         ax.spines[side].set_color(GRID)
     ax.tick_params(colors=INK2, labelsize=9, length=0)
+    ax.set_ylabel("AECMOS score (1–5)", color=INK2, fontsize=9)
     ax.set_title("Real devices: 150 held-out recordings, AEC Challenge test set (AECMOS, higher is better)",
                  color=INK, fontsize=10, loc="left")
     ax.legend(frameon=False, fontsize=8, labelcolor=INK2, loc="upper center", ncol=3,
