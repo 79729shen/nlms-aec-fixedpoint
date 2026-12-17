@@ -311,10 +311,23 @@ P ← P − k·(Px)ᵀ + q·I
 
 最好的固定線性濾波器是事後用最小平方法、直接在評分的那一半上解出的 1024 階濾波器，1024 階以內的固定線性濾波器都不會明顯超過它。延遲已事先對齊。看到四個問題：
 
-- **延遲**：喇叭到麥克風的延遲從 1 到 765 ms（下面 test 結果中鎖定的 117 段，線上估計值），遠超過 512 階（32 ms）濾波器涵蓋的範圍，必須先估計並對齊。
+- **延遲**：每段錄音都實際量過（見下一小節），中位數 67 ms、最長 764 ms，156 段中有 124 段超過 512 階濾波器涵蓋的 32 ms，必須先估計並對齊。
 - **Kalman 濾波器卡死**：有些裝置開頭幾百毫秒，麥克風錄到的是數位靜音，喇叭卻已經在播放。濾波器因此判定「沒有回音，而且很確定」，不確定度從 0.1 掉到接近 0，之後回音出現也幾乎不再學習。6 段中有 4 段只消掉不到 1 dB，同樣對齊的 NLMS 在這 4 段是 0.7 到 10.7 dB。
 - **裝置增益差很大**：麥克風訊號可以比喇叭訊號大 19 dB，也可以小 10 dB；固定的初始不確定度 0.1 只適合模擬的增益。
 - **線性濾波器能做的有限**：最好的固定線性濾波器也只能消掉 0.2 到 13.1 dB（喇叭非線性、殘響、說話者移動）。NLMS 有幾段比它高，是因為它一直在追著變化的路徑走。剩下的回音必須靠後面的抑制器處理。
+
+### 每段錄音的延遲（實際量測）
+
+`python -m experiments.measure_delays` 用每段錄音自己的喇叭端訊號（loopback）和麥克風訊號，對整段做 GCC-PHAT，搜尋 −100 到 1,500 ms（比串流版本的 1 秒上限更寬，延遲更長也看得到），200 段逐段量出喇叭到麥克風的延遲。挑戰賽沒有標示哪些錄音來自同一台裝置，所以這裡以「每段錄音」為單位。
+
+![200 段實機錄音逐段量出的延遲](results/figures/fig6_device_delays.png)
+
+- **量得到的有 156 段**：有回音的 160 段中，156 段的相關峰值信心 ≥ 18；另外 4 段都是雙方講話、回音很弱的片段。
+- **分布**：中位數 67 ms，中間八成在 18 到 308 ms，最長 764 ms，沒有超過 1 秒的。156 段中有 124 段超過 512 階濾波器涵蓋的 32 ms。
+- **同一個編號也不一樣**：檔名編號相同的錄音有 45 組，其中 30 組彼此的延遲相差超過 4 ms，最多差 506 ms。所以不能每台裝置量一次就固定，必須在每次通話中線上估計。
+- **錄音中途會變**：150 段可以把前後半段分開量，6 段前後相差超過 1 ms（其中 4 段說話者在移動），最多 48 ms。
+- **有 2 段是負的**：麥克風比喇叭端的參考訊號早 21 與 42 ms，代表系統擷取參考訊號的時間本身就錯了。這要在系統端修正；串流版本只往正的方向找，遇到這種錄音不會鎖定，麥克風直接通過。
+- **和串流版本的線上估計互相核對**：兩者都有數字的 153 段中，151 段相差 4 ms 以內（中位數 0.6 ms）；相差超過 4 ms 的只有 2 段（8 與 12 ms），都是說話者在移動的雙方講話錄音，後半段的相關峰值也較弱（信心 7 與 16）。
 
 ### 串流版本的作法（`aec/realtime.py`）
 
@@ -349,7 +362,7 @@ P ← P − k·(Px)ᵀ + q·I
 - **回音消除和 AEC3 相當，近端語音保留得比較好。** 只有對方講話時，兩者回音分數的差異不顯著（AEC3 消掉的能量較多：ERLE 22.3 dB 對 17.0 dB）；雙方講話時 AEC3 的回音分數略高。差別主要在近端語音：雙方講話時 AEC3 的其他劣化分數掉到 2.57，本專案是 3.22；只有近端講話時 AEC3 掉到 3.24，本專案是 4.02，與未處理相同。這批近端單講的片段，喇叭端有訊號卻收不到回音；本專案的延遲估計找不到可信的峰值就不啟動，輸出與麥克風完全相同。
 - **抑制器貢獻最大。** 只用線性濾波時，只有對方講話的回音分數是 3.10，加上抑制器後是 4.35。
 - **說話者移動時一樣有效。** 只有對方講話時，有移動的片段回音分數 4.32、沒有移動 4.37。
-- **延遲鎖定。** 有回音的 120 段中有 117 段鎖定，中位數在第 1.5 秒；30 段只有近端講話的片段全部沒有鎖定。
+- **延遲鎖定。** 有回音的 120 段中有 117 段鎖定，中位數在第 1.5 秒；沒有鎖定的 3 段中，2 段就是上面延遲為負的錄音，1 段回音很弱。30 段只有近端講話的片段全部沒有鎖定。
 - **float32。** 全部改用單精度後，150 段的 AECMOS 與雙精度相差不到 0.0001，四項平均相同。
 
 AECMOS 是模型預測的分數，不是真人聽測。AEC3 只用預設設定，也沒有開它平常搭配的雜訊抑制；產品裡的 AEC3 會再針對裝置調整，所以這是「同樣不針對裝置調整」條件下的比較，不代表產品上的 AEC3。
@@ -375,6 +388,7 @@ AECMOS 是模型預測的分數，不是真人聽測。AEC3 只用預設設定�
 - 頻域 Kalman 與抑制器沒有定點化。float32 已驗證可行，適合有浮點單元的音訊 DSP；沒有浮點單元的晶片需要區塊浮點，還要再做一次逐位元驗證。
 - 沒有在 DSP 或晶片上執行，運算量是估算。
 - 錄音來自挑戰賽，不是自己的產品；也沒有真人聽測。
+- 參考訊號比麥克風晚到（延遲為負）的情況沒有處理；150 段 test 中有 2 段如此，產品上應在系統端修正參考訊號的擷取時間。
 - 沒有測試：立體聲、48 kHz 全頻帶、超過 1 秒的延遲、嘯叫。
 
 ## 限制
@@ -412,6 +426,7 @@ python -m experiments.path_change            # 第 6 節 回音路徑改變，�
 # 實機錄音（需要 pip install onnxruntime librosa livekit）
 python -m tools.fetch_aec_challenge          # 下載 200 段錄音與 AECMOS 模型（約 440 MB）
 python -m experiments.why_real_device        # 模擬的設定為什麼在實機上失敗，約 2 分鐘
+python -m experiments.measure_delays         # 200 段錄音逐段量延遲，約 1 分鐘
 python -m experiments.tune_real_device       # 在 dev 50 段上選設定，約 30 分鐘
 python -m experiments.real_device            # test 150 段的結果與圖，約 20 分鐘
 python -m experiments.realtime_budget        # 運算量與記憶體，約 10 秒
@@ -445,6 +460,7 @@ experiments/path_change.py        回音路徑改變時各作法的恢復情況�
 experiments/real_device.py        實機錄音的評分與和 WebRTC AEC3 的比較
 experiments/tune_real_device.py   在 dev 錄音上選串流版本的設定
 experiments/why_real_device.py    模擬的設定在實機上失敗的原因
+experiments/measure_delays.py     200 段錄音逐段量喇叭到麥克風的延遲
 experiments/realtime_budget.py    串流版本的運算量與記憶體
 experiments/aecmos_np.py          AECMOS 評分（挑戰賽官方模型，以 numpy 改寫前處理）
 experiments/webrtc_aec3.py        透過 LiveKit SDK 呼叫 WebRTC AEC3
@@ -452,7 +468,7 @@ experiments/real_device_clips.json  使用的 200 段錄音清單與 dev／test 
 experiments/real_recording.py  分析自己錄的實機回音（需要先用 tools/record_echo.py 錄音）
 tools/record_echo.py     用電腦喇叭與麥克風同步播放並錄下真實回音
 tools/fetch_aec_challenge.py  下載 AEC Challenge 的錄音與 AECMOS 模型
-results/                 results.json、summary.md、real_device.json／.md、realtime_budget.json、tune_real_device.json、圖表、處理前後的音檔
+results/                 results.json、summary.md、real_device.json／.md、device_delays.json、realtime_budget.json、tune_real_device.json、圖表、處理前後的音檔
 data/                    語音素材與授權標示
 ```
 
