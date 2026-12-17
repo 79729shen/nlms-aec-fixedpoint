@@ -26,6 +26,7 @@ h2{ font-size:1.18rem; margin:36px 0 10px; padding-left:10px; border-left:4px so
 h3{ font-size:1rem; margin:22px 0 8px; }
 p{ margin:0 0 12px; }
 .lead{ font-size:1.02rem; }
+.tile .n small{ font-size:.6em; font-weight:600; white-space:nowrap; }
 .tiles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 6px; }
 .tile{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
 .tile .n{ font-size:1.35rem; font-weight:700; color:var(--accent); line-height:1.3; }
@@ -66,21 +67,27 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <main>
 
 <h1>回音消除：從演算法、定點驗證到實機錄音</h1>
-<p class="by">沈龍翔｜小型驗證專案｜2026 年 12 月｜以 AI 程式助理（Claude）協作開發</p>
+<p class="by">沈龍翔｜2026 年 12 月｜以 AI 程式助理（Claude）協作開發</p>
 
-<p class="lead">通話時，耳機或喇叭播出的對方聲音會被自己的麥克風收進去，再傳回對方，對方就會聽到自己的回音。回音消除用一個會自動學習的濾波器估計這段回音，從麥克風訊號中扣掉。</p>
+<p class="lead">這是我自己做的小專案，用來確認「回音消除」這個功能從電腦上的演算法，到能放進耳機、會議喇叭這類產品之前，有哪些地方要先驗證清楚。</p>
+<ul>
+  <li><b>要解決什麼問題：</b>用耳機或喇叭講電話時，對方的聲音從喇叭播出來，又被自己的麥克風收進去傳回對方，對方就會聽到自己慢半拍的聲音，這就是回音。回音消除會估計這段回音，從麥克風訊號裡扣掉，同時保留自己講話的聲音。</li>
+  <li><b>不是降噪：</b>降噪處理的是風扇、車聲這類環境雜音；回音消除處理的是對方的聲音從喇叭繞回麥克風。耳機和會議設備通常兩種都有，是不同的功能。</li>
+  <li><b>為什麼叫「驗證」：</b>我沒有做出產品，而是用 Python 確認三件事：換成晶片上的整數運算後，結果是否和電腦上的版本一致、需要多少位元；雙方同時講話時會不會出問題；用 150 段真實裝置的錄音測試，效果如何，又需要多少運算量與記憶體。</li>
+</ul>
 <p>這個專案把常見的回音消除演算法（NLMS）從浮點模型做到位元精確的定點模型，用自動化測試確認兩者一致，量出晶片需要的位元數；再在模擬中找出它在「雙方同時講話」時的弱點，改用 Kalman 濾波器改善。最後拿 150 段真實裝置的錄音來測，發現模擬調好的版本直接用在實機上效果很差，於是照產品的需求改寫成每 8 ms 處理一次的串流版本，並量出它需要的運算量與記憶體。</p>
 
 <div class="tiles">
-  <div class="tile"><div class="n">1.88 → 4.35</div><div class="t">150 段真實裝置錄音，只有對方講話時的回音分數（AECMOS，滿分 5）</div></div>
-  <div class="tile"><div class="n">3.22 ／ 2.57</div><div class="t">雙方同時講話時的近端語音分數：本專案／WebRTC AEC3（預設設定）</div></div>
+  <div class="tile"><div class="n">1.88 → 4.35<small> 分</small></div><div class="t">150 段真實裝置錄音，只有對方講話時的回音分數（AECMOS，1 到 5 分）</div></div>
+  <div class="tile"><div class="n">3.22 ／ 2.57<small> 分</small></div><div class="t">雙方同時講話時的近端語音分數（AECMOS，1 到 5 分）：本專案／WebRTC AEC3（預設設定）</div></div>
   <div class="tile"><div class="n">19 位元</div><div class="t">定點係數至少要這麼長，效果才和浮點幾乎相同；99 項自動化測試</div></div>
-  <div class="tile"><div class="n">1.23 → 4.32</div><div class="t">模擬中雙方同時講話時的近端語音品質（PESQ，滿分約 4.6）；回音抑制量 −7.2 → 56.0 dB</div></div>
+  <div class="tile"><div class="n">1.23 → 4.32<small> 分</small></div><div class="t">模擬中雙方同時講話時的近端語音品質（PESQ，最高約 4.6 分）；回音抑制量 −7.2 → 56.0 dB</div></div>
 </div>
 
 <h2>真實裝置：150 段錄音的結果</h2>
 <p>前面的數字都來自模擬：回音路徑是合成的、完全線性，延遲已知。為了確認能不能用在真的產品上，我把頻域 Kalman 濾波器改寫成每 8 ms 處理一次的串流版本，拿 Microsoft AEC Challenge 的真實裝置錄音來測。這批錄音由許多不同的筆電、手機與桌機在真實房間錄製，約一半說話者在移動。我先用其中 50 段決定所有設定，定案之後才跑另外 150 段，結果全部列出，沒有挑選。</p>
 <p>評分用挑戰賽官方的 AECMOS：一個預測聽者評分的模型，1 到 5 分，越高越好。「回音」看回音消得乾不乾淨，「其他劣化」看近端語音有沒有被破壞。對照組是 Chrome 與 WebRTC 內建的回音消除 AEC3，使用預設設定。</p>
+<p class="cap" style="margin:0 0 6px">表中數字都是 AECMOS 分數（1 到 5 分，越高越好）。</p>
 <div class="scroll">
 <table>
   <tr><th>系統</th><th>只有對方講話：回音</th><th>雙方講話：回音</th><th>雙方講話：其他劣化</th><th>只有近端講話：其他劣化</th></tr>
@@ -90,7 +97,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 </table>
 </div>
 <p style="margin-top:12px"><img class="fig" src="results/figures/fig5_real_device.png" alt="150 段真實裝置錄音上，WebRTC AEC3 與本專案的 AECMOS 四項分數" loading="lazy"></p>
-<p class="cap">橘色是 WebRTC AEC3，藍色是本專案，虛線是未處理的麥克風。回音消除兩者相當（只有對方講話時的差異不顯著，雙方講話時 AEC3 略高 0.13）；差別在近端語音：雙方講話時 3.22 對 2.57，只有近端講話時 4.02 對 3.24。錄音依挑戰賽的授權條款使用，沒有放上網，所以這裡沒有音檔。</p>
+<p class="cap">橘色是 WebRTC AEC3，藍色是本專案，虛線是未處理的麥克風。回音消除兩者相當（只有對方講話時的差異不顯著，雙方講話時 AEC3 略高 0.13 分）；差別在近端語音：雙方講話時 3.22 分對 2.57 分，只有近端講話時 4.02 分對 3.24 分。縱軸是 AECMOS 分數（1 到 5 分）。錄音依挑戰賽的授權條款使用，沒有放上網，所以這裡沒有音檔。</p>
 
 <h3>模擬調好的版本，直接用在真實錄音上效果很差</h3>
 <ul>
@@ -99,12 +106,12 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   <li><b>裝置之間差很多：</b>同樣這 6 段，麥克風訊號從比喇叭訊號大 19 dB 到小 10 dB 都有。喇叭失真、殘響和說話者移動，讓事後算出來最好的固定線性濾波器也只能消掉 0.2 到 13.1 dB，剩下的回音要靠後面的抑制器處理。</li>
 </ul>
 <p style="margin-top:12px"><img class="fig" src="results/figures/fig6_device_delays.png" alt="200 段實機錄音逐段量出的喇叭到麥克風延遲分布" loading="lazy"></p>
-<p class="cap">每段錄音用它自己的喇叭端訊號和麥克風訊號做 GCC-PHAT，逐段量出延遲；橘線是 512 階濾波器能涵蓋的 32 ms。</p>
+<p class="cap">每段錄音用它自己的喇叭端訊號和麥克風訊號做 GCC-PHAT，逐段量出延遲。橫軸是延遲（ms），縱軸是錄音段數；橘線是 512 階濾波器能涵蓋的 32 ms。</p>
 <h3>改了什麼</h3>
 <ul>
   <li><b>即時估計延遲：</b>每 0.25 秒用最近 2 秒的訊號估一次，結果夠可靠才開始消回音；偵測不到回音時就不處理，直接輸出麥克風訊號。</li>
   <li><b>避免濾波器停止學習：</b>濾波器的不確定度設了下限，下限依麥克風和喇叭的音量比自動決定；旁邊另外跑一個運算量很小的影子濾波器，它表現比較好時，就把係數複製給 Kalman 濾波器。</li>
-  <li><b>處理線性濾波器漏掉的回音：</b>看輸出和回音估計是不是一起變大變小，分頻帶估出線性濾波器漏掉多少回音，再把它壓低；壓的時候保留背景雜訊，聽起來比較自然。只用線性濾波時回音分數是 3.10，加上這一步後是 4.35。</li>
+  <li><b>處理線性濾波器漏掉的回音：</b>看輸出和回音估計是不是一起變大變小，分頻帶估出線性濾波器漏掉多少回音，再把它壓低；壓的時候保留背景雜訊，聽起來比較自然。只用線性濾波時回音分數是 3.10 分，加上這一步後是 4.35 分。</li>
 </ul>
 <h3>和量產有關的數字</h3>
 <ul>
@@ -123,8 +130,8 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   <tr><td>延遲</td><td>已知且固定（2 ms）</td><td>每段不同：中位數 67 ms、最長 764 ms，錄音中途會變，2 段是負的</td><td>需要在通話中即時估計（已做到）</td></tr>
   <tr><td>最好的固定線性濾波器能消多少</td><td>60.4 dB（情境 A，雙方講話時）</td><td>0.2 到 13.1 dB（抽查 6 段，只有對方講話時）</td><td>線性濾波器能做的有限，剩下的回音要靠抑制器</td></tr>
   <tr><td>NLMS（512 階、μ&nbsp;=&nbsp;0.5）</td><td>只有對方講話時 34.2 dB</td><td>0.7 到 16.3 dB（同樣 6 段）</td><td>模擬的回音消除量，不能直接當成實機的預期</td></tr>
-  <tr><td>頻域 Kalman，用模擬調好的設定</td><td>雙方講話時 28.7 dB、PESQ 4.07</td><td>6 段中 4 段只消掉不到 1 dB（濾波器停止學習）</td><td>要修改後才能用，也就是現在的串流版本</td></tr>
-  <tr><td>完整共變異數 Kalman</td><td>雙方講話時 56.0 dB、PESQ 4.32</td><td>沒有測；運算量約為串流版本的 500 倍</td><td>只當上限參考；運算量太大，不適合量產</td></tr>
+  <tr><td>頻域 Kalman，用模擬調好的設定</td><td>雙方講話時 28.7 dB、PESQ 4.07 分</td><td>6 段中 4 段只消掉不到 1 dB（濾波器停止學習）</td><td>要修改後才能用，也就是現在的串流版本</td></tr>
+  <tr><td>完整共變異數 Kalman</td><td>雙方講話時 56.0 dB、PESQ 4.32 分</td><td>沒有測；運算量約為串流版本的 500 倍</td><td>只當上限參考；運算量太大，不適合量產</td></tr>
   <tr><td>Geigel 雙講偵測器</td><td>雙方講話時殘餘回音反而變大（−7.2 dB）</td><td>沒有放進實機版本</td><td>改由 Kalman 自動放慢學習</td></tr>
 </table>
 </div>
@@ -136,7 +143,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <ul>
   <li><b>即時估計延遲：</b>有回音的 120 段測試錄音中 117 段鎖定，中位數在第 1.5 秒；和逐段量出的延遲相比，153 段中 151 段相差 4 ms 以內；沒有回音的 30 段全部不啟動，輸出就是麥克風訊號。</li>
   <li><b>不容易停止學習，也能適應不同音量的裝置：</b>麥克風靜音 1 秒後能恢復；回音路徑改變後 1 秒內回到 30 dB 以上；麥克風比喇叭大 10 或 20 dB 都能消掉 15 dB 以上（自動化測試）。</li>
-  <li><b>回音與近端語音：</b>150 段錄音中，只有對方講話時回音分數 1.88 → 4.35；雙方講話時近端語音 3.22（WebRTC AEC3 預設設定是 2.57）。</li>
+  <li><b>回音與近端語音：</b>150 段錄音中，只有對方講話時回音分數 1.88 → 4.35 分；雙方講話時近端語音 3.22 分（WebRTC AEC3 預設設定是 2.57 分）。</li>
   <li><b>運算量與記憶體：</b>約每秒 2,500 萬次浮點運算、217 KiB、處理延遲 16 ms；每 8 ms 處理一次，記憶體固定，不用未來的訊號。</li>
   <li><b>單精度浮點：</b>改用 float32，150 段的分數和 float64 相同。</li>
   <li><b>定點化與驗證方法：</b>NLMS 已有位元精確的定點模型（係數 19 位元、累加器 32 位元、查表求倒數），和獨立參考實作逐位元一致；99 項自動化測試，設定只用另外 50 段錄音選定。</li>
@@ -146,7 +153,7 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 <h3>現實中做不到，或量產前還沒做</h3>
 <ul>
   <li><b>模擬的 56 dB：</b>抽查的 6 段裡，事後算出來最好的固定線性濾波器也只有 0.2 到 13.1 dB，實機上達不到這個數字；完整共變異數 Kalman 的運算量也太大。</li>
-  <li><b>參考訊號比麥克風晚到（延遲為負）：</b>150 段中有 2 段，現在的串流版本遇到這種錄音不會啟動。最好的做法是在系統端修正參考訊號的擷取時間；演算法這邊也可以把麥克風延後 50 ms 來補救。我用這 2 段實測，回音分數從 1.74 和 2.27 提升到 3.89 和 4.60，但通話會多 50 ms 延遲，其中一段的近端語音分數也從 4.07 降到 2.24，所以只適合當備案，還沒有做進串流版本。</li>
+  <li><b>參考訊號比麥克風晚到（延遲為負）：</b>150 段中有 2 段，現在的串流版本遇到這種錄音不會啟動。最好的做法是在系統端修正參考訊號的擷取時間；演算法這邊也可以把麥克風延後 50 ms 來補救。我用這 2 段實測，回音分數從 1.74 分和 2.27 分提升到 3.89 分和 4.60 分，但通話會多 50 ms 延遲，其中一段的近端語音分數也從 4.07 分降到 2.24 分，所以只適合當備案，還沒有做進串流版本。</li>
   <li><b>串流版本定點化：</b>還沒做；沒有浮點單元的晶片要改用區塊浮點，再逐位元比對。</li>
   <li><b>在 DSP 上執行：</b>還沒做；運算量是用 FFT 次數估算的。</li>
   <li><b>自家產品錄音與真人聽測：</b>還沒做；錄音來自挑戰賽，分數是 AECMOS 模型預測。</li>
@@ -232,10 +239,10 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
 </div>
 
 <h2>模擬：雙方同時講話時的結果</h2>
-<p>以下是第 6 到 14.1 秒（雙方同時講話）的數字。回音抑制量是原本的回音比剩下的回音大多少，越大越好；PESQ 與 STOI 是輸出的女聲和原音相比的品質與清晰度。</p>
+<p>以下是第 6 到 14.1 秒（雙方同時講話）的數字。回音抑制量是原本的回音比剩下的回音大多少，越大越好；PESQ 與 STOI 是輸出的女聲和原音相比的品質與清晰度：PESQ 最高約 4.6 分，STOI 介於 0 到 1，都是越高越好。</p>
 <div class="scroll">
 <table>
-  <tr><th>設定</th><th>回音抑制量</th><th>近端語音 PESQ</th><th>STOI</th></tr>
+  <tr><th>設定</th><th>回音抑制量</th><th>近端語音 PESQ（分）</th><th>STOI（0 到 1）</th></tr>
   <tr><td>未處理的麥克風訊號</td><td>0 dB</td><td>1.52</td><td>0.911</td></tr>
   <tr><td>NLMS + Geigel 偵測器</td><td>−7.2 dB</td><td>1.23</td><td>0.905</td></tr>
   <tr><td>NLMS + 殘餘回音估計控制步階</td><td>−2.1 dB</td><td>1.81</td><td>0.944</td></tr>
@@ -245,13 +252,13 @@ footer{ color:var(--ink2); font-size:.85rem; margin-top:40px; border-top:1px sol
   <tr><td>對照：NLMS + 理想偵測器</td><td>30.2 dB</td><td>4.20</td><td>0.998</td></tr>
 </table>
 </div>
-<p class="cap">參數只在這組語音上選定。換兩位說話者、換一條回音路徑、不再調參數時，結果仍然成立：完整共變異數 Kalman 的回音抑制量 52.5 dB、PESQ 3.98；頻域 Kalman 加殘餘回音抑制的回音抑制量 28.1 dB、PESQ 3.89（NLMS + Geigel 是 −5.8 dB、1.55）。PESQ 與 STOI 以開源套件計算，只作相對比較。</p>
+<p class="cap">參數只在這組語音上選定。換兩位說話者、換一條回音路徑、不再調參數時，結果仍然成立：完整共變異數 Kalman 的回音抑制量 52.5 dB、PESQ 3.98 分；頻域 Kalman 加殘餘回音抑制的回音抑制量 28.1 dB、PESQ 3.89 分（NLMS + Geigel 是 −5.8 dB、PESQ 1.55 分）。PESQ 與 STOI 以開源套件計算，只作相對比較。</p>
 
 <p style="margin-top:16px"><img class="fig" src="results/figures/fig4_double_talk_methods.png" alt="六種作法在兩組語音上雙方同時講話時的回音抑制量與 PESQ" loading="lazy"></p>
-<p class="cap">藍色是用來選參數的語音，橘色是沒有調過參數的第二組語音。</p>
+<p class="cap">左圖是回音抑制量（dB），右圖是近端語音的 PESQ 分數（最高約 4.6 分）。藍色是用來選參數的語音，橘色是沒有調過參數的第二組語音。</p>
 
 <p style="margin-top:16px"><img class="fig" src="results/figures/fig2_double_talk.png" alt="雙方同時講話前後的係數誤差與回音抑制量" loading="lazy"></p>
-<p class="cap">上：濾波器離正確答案多遠（越低越好）。下：每 250 ms 的回音抑制量（越高越好），曲線中斷處是對方沒講話、沒有回音可量。灰色區間是雙方同時講話。黃線是頻域 Kalman + 殘餘回音抑制，粉紅線是完整共變異數 Kalman。</p>
+<p class="cap">上：濾波器係數離正確答案多遠（misalignment，單位 dB，越低越好）。下：每 250 ms 的回音抑制量（單位 dB，越高越好）。下圖曲線斷斷續續是正常的：中斷的地方（約 2.1–2.8、5.1–5.4、9.5–9.8、11.9 秒）是對方講話中間的停頓，那段時間沒有回音，算不出抑制量，所以不畫。灰色區間是雙方同時講話。黃線是頻域 Kalman + 殘餘回音抑制，粉紅線是完整共變異數 Kalman。</p>
 
 <h2>為什麼差這麼多，代價是什麼</h2>
 <ul>
